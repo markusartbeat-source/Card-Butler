@@ -18,7 +18,7 @@
         <CbLayerRow
           :element="element"
           :card="card"
-          :card-color="cardSet.data.color"
+          :card-color="cardSet.data[colorFieldOf(side)]"
           :position-description="dictionary.cardEditor.layerPosition(index + 1, topLayerFirst.length)"
           @shine="shineLayer(element)"
           @select="selectLayer(element)"
@@ -33,7 +33,13 @@
 import { computed, ref } from 'vue'
 import { VueDraggable } from 'vue-draggable-plus'
 import { shiningElementId } from '../cardElements/elementShine'
-import type { Card, CardSet, CardSetElement } from '../cardSets/cardSets'
+import {
+  colorFieldOf,
+  type Card,
+  type CardSet,
+  type CardSetElement,
+  type CardSide,
+} from '../cardSets/cardSets'
 import { dragOptions } from '../dragAndDrop/dragOptions'
 import { selectElement } from '../elementTransform/elementSelection'
 import { sortWithAltArrow } from '../keyboard/sortWithAltArrow'
@@ -41,19 +47,21 @@ import { notStoredClass } from '../notStored/notStoredMark'
 import CbLayerRow from './CbLayerRow.vue'
 import { rememberLayerOrder } from './layerOrder'
 
-// Die Elemente des Sets sind die Ebenen – das letzte liegt auf der Karte
-// obenauf. card ist die offene Karte, ihre Werte zeigen die Vorschaubilder.
-const props = defineProps<{ cardSet: CardSet; card: Card }>()
+// Die Elemente der gezeigten Seite (side) sind die Ebenen – das letzte liegt auf
+// der Karte obenauf. card ist die offene Karte, ihre Werte zeigen die
+// Vorschaubilder.
+const props = defineProps<{ cardSet: CardSet; card: Card; side: CardSide }>()
 
 // Die oberste Ebene steht oben in der Liste. Eine neue Reihenfolge geht
-// umgedreht zurück ans Set – in dieselbe Liste, nicht als neue: Ein
-// „Rückgängig“ nach dem Löschen eines Elements setzt es in diese Liste zurück.
-// Der Browser merkt sie sich, das Backend kennt keine.
+// umgedreht zurück ans Set, hinter die Elemente der anderen Seite – in dieselbe
+// Liste, nicht als neue: Ein „Rückgängig“ nach dem Löschen eines Elements setzt
+// es in diese Liste zurück. Der Browser merkt sie sich, das Backend kennt keine.
 const topLayerFirst = computed({
-  get: () => [...props.cardSet.elements].reverse(),
+  get: () => props.cardSet.elements.filter((element) => element.side === props.side).reverse(),
   set: (layers) => {
     const { elements } = props.cardSet
-    elements.splice(0, elements.length, ...[...layers].reverse())
+    const otherSide = elements.filter((element) => element.side !== props.side)
+    elements.splice(0, elements.length, ...otherSide, ...[...layers].reverse())
     rememberLayerOrder(props.cardSet)
   },
 })

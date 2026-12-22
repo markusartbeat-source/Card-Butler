@@ -111,6 +111,7 @@
           class="animate-cb-rise mt-6"
           :card-set="cardSet"
           :card="card"
+          :side="side"
         />
       </template>
     </CbTabs>
