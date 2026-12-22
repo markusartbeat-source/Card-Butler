@@ -42,12 +42,12 @@ function updateCard(cardId: string, change: Partial<CardData>, eTag: string) {
   })
 }
 
-/** Löscht eine Karte. `version` ist der Stand, den der Aufrufer kennt – ist er
- *  veraltet, antwortet das Backend mit 412. */
-function deleteCard(cardId: string, version: number) {
+/** Löscht eine Karte. `eTag` ist das aus loadCardETag – ist es veraltet,
+ *  antwortet das Backend mit 412. */
+function deleteCard(cardId: string, eTag: string) {
   return postOffice.request<void>(`/api/cards/${encodeURIComponent(cardId)}`, {
     method: 'DELETE',
-    version,
+    eTag,
   })
 }
 
