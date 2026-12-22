@@ -22,7 +22,6 @@ export type ElementData = {
   sizeUnit?: 'mm' | 'px' | 'cm' | 'm'
   alignment: { horizontal: HorizontalAlignment; vertical: VerticalAlignment }
   position: { x: number; y: number }
-  radius?: number | null
   /** Ecken von Viereck und Bild, ohne Angabe beim Anlegen alle 0. */
   cornerRadii?: CornerRadii | null
   color?: string | null

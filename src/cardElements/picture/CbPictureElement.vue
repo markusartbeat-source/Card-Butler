@@ -92,10 +92,7 @@ const props = withDefaults(
 
 const isMarkedEmpty = computed(() => props.markIfEmpty && !props.picture)
 
-const borderRadius = computed(() => {
-  const { id, data } = props.element
-  return cornerRadiiStyle(cornerRadiiOfElement(id, data.radius))
-})
+const borderRadius = computed(() => cornerRadiiStyle(cornerRadiiOfElement(props.element.data)))
 
 const isCropping = computed(() => props.editable && isEditingElement(props.element.id))
 

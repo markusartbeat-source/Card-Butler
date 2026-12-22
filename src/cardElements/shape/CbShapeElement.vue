@@ -42,9 +42,9 @@ const isLine = computed(() => props.element.data.type === 'LINE')
 
 // Der Kreis ist voll gerundet – bei ungleicher Breite und Höhe eine Ellipse.
 const borderRadius = computed(() => {
-  const { id, data } = props.element
+  const { data } = props.element
   if (data.type === 'CIRCLE') return '50%'
-  return cornerRadiiStyle(cornerRadiiOfElement(id, data.radius))
+  return cornerRadiiStyle(cornerRadiiOfElement(data))
 })
 
 // Die Kontur liegt wie in Figma innen: Die Box zählt sie zu ihrer Größe
