@@ -1,9 +1,7 @@
-import { ApiError } from '../api/postOffice/apiError'
 import { postOffice } from '../api/postOffice/postOffice'
 import type { ValueData } from '../api/values/valuesApi'
-import { queueCardChange } from '../cardSets/cardChangeQueue'
-import { cardSets, type Card } from '../cardSets/cardSets'
-import { reloadCardSet } from '../cardSets/loadCardSets'
+import { findCardSetOfCard, type Card } from '../cardSets/cardSets'
+import { writeCard } from '../cardSets/writeCard'
 
 // Was eine Karte in die Elemente ihres Sets einträgt, je Element-id – wie im
 // Backend: bei Textfeldern den Text, bei Bild-Elementen das Bild. Gespeichert
@@ -47,25 +45,15 @@ export function chooseCardPicture(card: Card, elementId: string, imageId: string
   saveCardValue(card.id, elementId)
 }
 
-/** Schickt den neuesten Wert eines Elements auf einer Karte ins Backend und
- *  übernimmt danach ihre neue Version. Änderungen je Karte laufen nacheinander,
- *  denn jede erhöht ihre Version. Die Karte wird erst dann gesucht: Wurde ihr
- *  Set inzwischen neu geladen, ist sie ein neues Objekt. Fehler meldet schon die
- *  Poststelle per Toast. */
+/** Schickt den neuesten Wert eines Elements auf einer Karte ins Backend. Die
+ *  Karte wird erst gesucht, wenn sie an der Reihe ist: Wurde ihr Set inzwischen
+ *  neu geladen, ist sie ein neues Objekt. */
 function saveCardValue(cardId: string, elementId: string) {
-  return queueCardChange([cardId], async () => {
-    const cardSet = cardSets.value?.find((cardSet) => cardSet.cards.some((card) => card.id === cardId))
-    const card = cardSet?.cards.find((card) => card.id === cardId)
-    const value = card?.values[elementId]
-    if (!cardSet || !card || !value) return
+  const cardSet = findCardSetOfCard(cardId)
+  if (!cardSet) return
 
-    try {
-      await postOffice.values.setValue(cardId, elementId, value, card.version)
-      // Um wie viel die Version gestiegen ist, sagt die Antwort nicht – darum nachladen.
-      card.version = (await postOffice.cards.loadCard(cardId)).version
-    } catch (error) {
-      // Jemand anderes hat die Karte oder das Element inzwischen geändert oder gelöscht.
-      if (error instanceof ApiError && [404, 412].includes(error.status)) await reloadCardSet(cardSet)
-    }
+  return writeCard(cardSet, cardId, async (eTag) => {
+    const value = cardSet.cards.find((card) => card.id === cardId)?.values[elementId]
+    if (value) await postOffice.values.setValue(cardId, elementId, value, eTag)
   })
 }

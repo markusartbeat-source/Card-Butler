@@ -11,13 +11,12 @@ export type ValueData = {
 
 export type ValueResource = Resource<ValueData> & { cardId: string; elementId: string }
 
-/** Setzt den Wert eines Elements auf einer Karte. `cardVersion` ist der Stand
- *  der Karte, den der Aufrufer kennt – ist er veraltet, antwortet das Backend
- *  mit 412. Danach hat die Karte eine neue Version. */
-function setValue(cardId: string, elementId: string, value: ValueData, cardVersion: number) {
+/** Setzt den Wert eines Elements auf einer Karte. `cardETag` ist das ETag der
+ *  Karte aus loadCardETag – ist es veraltet, antwortet das Backend mit 412. */
+function setValue(cardId: string, elementId: string, value: ValueData, cardETag: string) {
   return postOffice.request<ValueResource>(
     `/api/cards/${encodeURIComponent(cardId)}/values/${encodeURIComponent(elementId)}`,
-    { method: 'PUT', body: value, version: cardVersion },
+    { method: 'PUT', body: value, eTag: cardETag },
   )
 }
 
