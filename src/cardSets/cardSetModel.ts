@@ -5,7 +5,7 @@ import type {
 } from '../api/cardSets/cardSetsApi'
 import type { CardResource } from '../api/cards/cardsApi'
 import type { ElementResource } from '../api/elements/elementsApi'
-import type { Card, CardSet, CardSetData, CardSetElement } from './cardSets'
+import type { Card, CardSet, CardSetData, CardSetElement, CardSide } from './cardSets'
 
 // Nur der Bearbeitungszustand der UI wird aufgebaut. Die API-Objekte behalten
 // ihre aktuelle Fachstruktur; es gibt keine Rueckabbildung ins alte API-Format.
@@ -41,9 +41,12 @@ export function cardSetFromResource(source: CardCollectionResource): CardSet {
   return { id, version, data: cardSetDataFromResource(source), cards: [], elements: [] }
 }
 
-export function cardSetElementFromResource(source: ElementResource): CardSetElement {
+export function cardSetElementFromResource(
+  source: ElementResource,
+  side: CardSide,
+): CardSetElement {
   const { id, projectId, cardCollectionId, version, audit, ...data } = source
-  return { id, version, data, savedData: JSON.stringify(data), rotation: 0 }
+  return { id, version, data, savedData: JSON.stringify(data), rotation: 0, side }
 }
 
 export function cardFromResource(source: CardResource): Card {
@@ -58,9 +61,16 @@ export function cardSetFromSnapshot(snapshot: FullCardSet): CardSet {
     const card = cards.find((card) => card.id === cardId)
     if (card) card.values[elementId] = { text, imageId }
   }
-  // Nur die Vorderseite – die Rückseite kennt das Frontend noch nicht.
-  const elements = [...snapshot.cardCollection.template.front.elements]
-    .sort((a, b) => Date.parse(a.audit.createdAt) - Date.parse(b.audit.createdAt))
-    .map(cardSetElementFromResource)
+  // Beide Seiten in einer Liste, jedes Element kennt seine Seite.
+  const { front, back } = snapshot.cardCollection.template
+  const elements = [
+    ...front.elements.map((source) => ({ source, side: 'front' as const })),
+    ...back.elements.map((source) => ({ source, side: 'back' as const })),
+  ]
+    .sort(
+      (first, second) =>
+        Date.parse(first.source.audit.createdAt) - Date.parse(second.source.audit.createdAt),
+    )
+    .map(({ source, side }) => cardSetElementFromResource(source, side))
   return { ...cardSetFromResource(snapshot.cardCollection), cards, elements }
 }

@@ -214,12 +214,13 @@ watch(isEditingSelectedElement, (isEditing) => {
   if (!isEditing) saveWaitingCardTexts()
 })
 
-// Legt das Element des Werkzeugs mit der Mitte auf diesem Punkt der Karte (mm)
-// an und wählt es gleich aus. Werkzeuge ohne Element haben noch keine Funktion.
+// Legt das Element des Werkzeugs mit der Mitte auf diesem Punkt der gezeigten
+// Seite (mm) an und wählt es gleich aus. Werkzeuge ohne Element haben noch keine
+// Funktion.
 async function addElementAt(tool: CardTool, centerX: number, centerY: number) {
   const data = newElementData(tool, centerX, centerY)
   if (!data) return
-  const createdElement = await createElement(props.cardSet, data)
+  const createdElement = await createElement(props.cardSet, props.side, data)
   if (createdElement) selectElement(createdElement.id)
 }
 

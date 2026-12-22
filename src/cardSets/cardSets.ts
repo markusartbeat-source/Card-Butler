@@ -25,13 +25,16 @@ export type Card = {
 // Quelle der Wahrheit, gezeichnet wird direkt daraus. Die Version geht beim
 // Ändern als If-Match mit. savedData ist der zuletzt gespeicherte Stand als
 // JSON, so speichert saveElement nur Änderungen. Die Drehung (Grad) kennt das
-// Backend nicht – sie lebt nur hier und geht beim Neuladen verloren.
+// Backend nicht – sie lebt nur hier und geht beim Neuladen verloren. side ist
+// die Seite des Elements – das Backend führt sie nicht in data, sondern über die
+// Liste der Seite, in der es steht.
 export type CardSetElement = {
   id: string
   version: number
   data: ElementData
   savedData: string
   rotation: number
+  side: CardSide
 }
 
 // Die gemeinsamen Einstellungen eines Kartensets, flach für die Oberfläche –

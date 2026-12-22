@@ -49,7 +49,7 @@ import { endShine, shiningElementId } from '../../cardElements/elementShine'
 // highlightColor draws a thin frame in the colour of the person standing here.
 // elements sind die Elemente des Sets, values das, was diese Karte einträgt.
 // highlightSearch marks the search hits in the texts — only the overview wants that.
-// side ist die Seite der Karte – das Backend kennt keine, alle Elemente liegen vorn.
+// side ist die Seite der Karte – gezeichnet werden nur die Elemente dieser Seite.
 // markEmptyElements zeigt leere Elemente mit Rahmen und Namen – nur der Editor
 // will das, damit man sie sieht und anklicken kann. editableElements lässt in
 // die Felder tippen, changeElementValue meldet dann den neuen Inhalt. Nur dann
@@ -115,7 +115,7 @@ function isDrawn({ data }: CardSetElement) {
 }
 
 const elementsOnThisSide = computed(() =>
-  props.side === 'back' ? [] : props.elements.filter(isDrawn),
+  props.elements.filter((element) => element.side === props.side && isDrawn(element)),
 )
 
 // Lage (mm) und Drehung eines Elements, Größe und Deckkraft setzt es selbst. Die

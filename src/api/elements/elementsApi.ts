@@ -1,6 +1,7 @@
 // Alles, was das Backend über Elemente weiß und mit ihnen macht. Elemente
 // gehören zum Kartenset und gelten für alle seine Karten.
 import type { CornerRadii } from '../../card/cornerRadii'
+import type { CardSide } from '../../cardSets/cardSets'
 import type { Resource } from '../postOffice/resource'
 import { postOffice } from '../postOffice/transport'
 
@@ -40,11 +41,10 @@ export type ElementData = {
 
 export type ElementResource = Resource<ElementData> & { cardCollectionId: string }
 
-/** Legt in einem Kartenset ein Element an – auf der Vorderseite, eine andere
- *  kennt das Frontend noch nicht. */
-function createElement(cardSetId: string, data: ElementData) {
+/** Legt in einem Kartenset ein Element auf einer Seite an. */
+function createElement(cardSetId: string, side: CardSide, data: ElementData) {
   return postOffice.request<ElementResource>(
-    `/api/card-collections/${encodeURIComponent(cardSetId)}/sides/front/elements`,
+    `/api/card-collections/${encodeURIComponent(cardSetId)}/sides/${side}/elements`,
     { method: 'POST', body: data },
   )
 }
