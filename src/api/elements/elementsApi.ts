@@ -34,7 +34,7 @@ export type ElementData = {
   lineWidth?: number
 }
 
-export type ElementResource = Resource<ElementData> & { setId: string }
+export type ElementResource = Resource<ElementData> & { cardCollectionId: string }
 
 /** Legt in einem Kartenset ein Element an. */
 function createElement(cardSetId: string, data: ElementData) {

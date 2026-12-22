@@ -1,4 +1,6 @@
-// Alles, was das Backend über Kartensets weiß und mit ihnen macht.
+// Alles, was das Backend über Kartensets weiß und mit ihnen macht. Im Backend
+// heißen sie Kartensammlungen (CardCollection).
+import type { CornerRadii } from '../../card/cornerRadii'
 import type { CardResource } from '../cards/cardsApi'
 import type { ElementResource } from '../elements/elementsApi'
 import type { ImageResource } from '../images/imagesApi'
@@ -19,13 +21,35 @@ export type CardSetData = {
 
 export type CardSetResource = Resource<CardSetData>
 
+// Größe, Anschnitt und Ecken der Karten eines Sets, in mm.
+export type CardCollectionFormat = {
+  width: number
+  height: number
+  bleedWidth: number
+  bleedHeight: number
+  cornerRadii: CornerRadii
+}
+
+// Eine Seite der Karten eines Sets.
+export type CardCollectionSide = {
+  /** Hintergrundfarbe als `#RRGGBB` oder `#RRGGBBAA`. */
+  backgroundColor: string
+  elements: ElementResource[]
+}
+
+// Ein Kartenset, wie das Backend es liefert: Name und die Vorlage, die für alle
+// seine Karten gilt.
+export type CardCollectionResource = Resource<{
+  name: string
+  template: { format: CardCollectionFormat; front: CardCollectionSide; back: CardCollectionSide }
+}>
+
 // Ein Kartenset mit allem, was dazugehört, auf einem Stand (im Backend
 // „Snapshot“). Das Backend liefert noch mehr (revision, comments) – hier steht
 // nur, was die App schon nutzt.
 export type FullCardSet = {
-  set: CardSetResource
+  cardCollection: CardCollectionResource
   cards: CardResource[]
-  elements: ElementResource[]
   /** Die Werte aller Karten des Sets. */
   cardElementValues: ValueResource[]
   /** Die Bilder, die Elemente oder Karten des Sets zeigen. */
@@ -34,23 +58,25 @@ export type FullCardSet = {
 
 /** Lädt alle Kartensets eines Projekts – in keiner festen Reihenfolge. */
 function loadCardSets(projectId: string) {
-  return postOffice.request<CardSetResource[]>(
-    `/api/projects/${encodeURIComponent(projectId)}/sets`,
+  return postOffice.request<CardCollectionResource[]>(
+    `/api/projects/${encodeURIComponent(projectId)}/card-collections`,
   )
 }
 
 /** Legt im Projekt ein Kartenset an. */
 function createCardSet(projectId: string, cardSetData: CardSetData) {
-  return postOffice.request<CardSetResource>(
+  return postOffice.request<CardCollectionResource>(
     `/api/projects/${encodeURIComponent(projectId)}/sets`,
     { method: 'POST', body: cardSetData },
   )
 }
 
-/** Lädt ein Kartenset samt Karten und Elementen – beide in keiner festen
- *  Reihenfolge. */
+/** Lädt ein Kartenset samt Karten (nach position sortiert) und Elementen (in
+ *  keiner festen Reihenfolge). */
 function loadFullCardSet(cardSetId: string) {
-  return postOffice.request<FullCardSet>(`/api/sets/${encodeURIComponent(cardSetId)}/snapshot`)
+  return postOffice.request<FullCardSet>(
+    `/api/card-collections/${encodeURIComponent(cardSetId)}/snapshot`,
+  )
 }
 
 /** Lädt ein Kartenset ohne Karten und Elemente, z.B. um seine aktuelle Version

@@ -62,7 +62,7 @@ export function findCardSetOfElement(elementId: string) {
 export function cardSetFromFullCardSet(fullCardSet: FullCardSet): CardSet {
   const cardSet = cardSetFromSnapshot(fullCardSet)
   rememberImages(fullCardSet.images)
-  cardSet.elements = inRememberedLayerOrder(fullCardSet.set.id, cardSet.elements)
+  cardSet.elements = inRememberedLayerOrder(fullCardSet.cardCollection.id, cardSet.elements)
   return cardSet
 }
 

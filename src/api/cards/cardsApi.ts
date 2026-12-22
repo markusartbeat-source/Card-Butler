@@ -5,7 +5,7 @@ import { postOffice } from '../postOffice/transport'
 // Was die Karte selbst speichert. Ihre Inhalte liegen als eigene Werte daneben.
 export type CardData = { printCount: number; position: number }
 
-export type CardResource = Resource<CardData> & { setId: string }
+export type CardResource = Resource<CardData> & { cardCollectionId: string }
 
 /** Legt in einem Kartenset eine Karte an. Ohne Druckanzahl wird sie einmal
  *  gedruckt, ohne Platz kommt sie ans Ende; die Karten dahinter rücken nach –
