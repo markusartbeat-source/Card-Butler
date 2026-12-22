@@ -11,11 +11,14 @@ export type PostOfficeRequestOptions = {
   /** Stand (Feld `version`) des Objekts, das geändert wird. Geht als If-Match
    *  mit; ist er veraltet, antwortet das Backend mit 412. */
   version?: number
+  /** Fertiges ETag aus einer früheren Antwort (z.B. das einer Karte). Geht
+   *  unverändert als If-Match mit; ist es veraltet, antwortet das Backend mit 412. */
+  eTag?: string
   /** Status, mit denen der Aufrufer rechnet: Geworfen wird trotzdem, aber
    *  ohne Toast und Konsole (z.B. 401 bei /api/me = niemand angemeldet). */
   expectedStatuses?: number[]
-  /** Antwort als Datei (`Blob`, z.B. ein Bild) statt als JSON. */
-  responseType?: 'json' | 'blob'
+  /** Antwort als JSON, als Datei (`Blob`, z.B. ein Bild) oder nur ihr ETag. */
+  responseType?: 'json' | 'blob' | 'eTag'
 }
 
 type CsrfToken = { headerName: string; token: string }
@@ -28,7 +31,7 @@ let csrfToken: CsrfToken | null = null
  *  und liefert die Antwort als JSON oder Datei. Wirft bei Fehlern nur `ApiError`. */
 async function request<ResponseBody>(
   path: string,
-  { method = 'GET', body, version, expectedStatuses = [], responseType = 'json' }: PostOfficeRequestOptions = {},
+  { method = 'GET', body, version, eTag, expectedStatuses = [], responseType = 'json' }: PostOfficeRequestOptions = {},
 ): Promise<ResponseBody> {
   // Kennzeichnet den Aufruf, damit er sich in Protokollen wiederfinden lässt.
   const requestId = crypto.randomUUID()
@@ -42,6 +45,7 @@ async function request<ResponseBody>(
   if (typeof requestBody === 'string') headers['Content-Type'] = 'application/json'
   // Das Backend schreibt seine Versionen als ETag in Anführungszeichen.
   if (version !== undefined) headers['If-Match'] = `"${version}"`
+  if (eTag !== undefined) headers['If-Match'] = eTag
   if (method !== 'GET') {
     csrfToken ??= await request<CsrfToken>('/api/csrf')
     headers[csrfToken.headerName] = csrfToken.token
@@ -80,6 +84,7 @@ async function request<ResponseBody>(
   }
 
   if (responseType === 'blob') return (await response.blob()) as ResponseBody
+  if (responseType === 'eTag') return (response.headers.get('ETag') ?? '') as ResponseBody
 
   // Manche Antworten (z.B. 204) haben keinen Inhalt.
   const responseText = await response.text()

@@ -22,6 +22,15 @@ function loadCard(cardId: string) {
   return postOffice.request<CardResource>(`/api/cards/${encodeURIComponent(cardId)}`)
 }
 
+/** Lädt das aktuelle ETag einer Karte – ein Fingerabdruck der ganzen Karte samt
+ *  ihren Elementen. Ändern und Löschen der Karte und ihrer Werte verlangen es;
+ *  jede Änderung an Karte, Elementen oder Set macht es ungültig. */
+function loadCardETag(cardId: string) {
+  return postOffice.request<string>(`/api/cards/${encodeURIComponent(cardId)}`, {
+    responseType: 'eTag',
+  })
+}
+
 /** Ändert Druckanzahl und/oder Platz einer Karte, fehlende Felder bleiben. Die
  *  anderen Karten des Sets rücken dabei nach – ihre Versionen steigen. `version`
  *  ist der Stand, den der Aufrufer kennt – ist er veraltet, antwortet das
@@ -44,4 +53,4 @@ function deleteCard(cardId: string, version: number) {
 }
 
 /** Fach `cards` der Poststelle, Aufruf als `postOffice.cards.…()`. */
-export const cardsApi = { createCard, loadCard, updateCard, deleteCard }
+export const cardsApi = { createCard, loadCard, loadCardETag, updateCard, deleteCard }
