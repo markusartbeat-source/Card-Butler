@@ -43,16 +43,23 @@ export type CardSetData = {
   name: string
   width: number
   height: number
-  /** Hintergrundfarbe der Karten als `#RRGGBB` oder `#RRGGBBAA`. */
+  /** Hintergrundfarbe der Vorderseite als `#RRGGBB` oder `#RRGGBBAA`. */
   color: string
+  /** Hintergrundfarbe der Rückseite, Format wie color. */
+  backColor: string
   bleedWidth: number
   bleedHeight: number
   cornerRadii: CornerRadii
 }
 
+/** Das Feld in CardSetData mit der Hintergrundfarbe einer Seite. */
+export function colorFieldOf(side: CardSide): 'color' | 'backColor' {
+  return side === 'back' ? 'backColor' : 'color'
+}
+
 // A project has many card sets, each with its own cards. Header, project page
 // and the sets panel all read from this one list.
-// data sind die Einstellungen des Sets aus dem Backend (Name, Maße, Farbe,
+// data sind die Einstellungen des Sets aus dem Backend (Name, Maße, Farben,
 // Anschnitt, Ecken), die Version geht beim Ändern als If-Match mit.
 export type CardSet = {
   id: string

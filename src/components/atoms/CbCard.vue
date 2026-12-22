@@ -40,7 +40,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CardElementValues } from '../../cardElements/cardValues'
-import type { CardSet, CardSetElement, CardSide } from '../../cardSets/cardSets'
+import {
+  colorFieldOf,
+  type CardSet,
+  type CardSetElement,
+  type CardSide,
+} from '../../cardSets/cardSets'
 import { cardFormatStyle, gridZoom } from '../../card/cardFormat'
 import CbCardElement from '../../cardElements/CbCardElement.vue'
 import { endShine, shiningElementId } from '../../cardElements/elementShine'
@@ -89,16 +94,16 @@ const props = withDefaults(
 
 const emit = defineEmits<{ changeElementValue: [elementId: string, value: string] }>()
 
-// Die Farbe des Sets füllt auch den Anschnitt. bleedWidth gilt links und rechts
+// Die Farbe der Seite füllt auch den Anschnitt. bleedWidth gilt links und rechts
 // je, bleedHeight oben und unten je. Verdeckt schneidet der Rahmen an der
 // Kartenkante ab, mit deren runden Ecken – style.css lässt den Wechsel gleiten.
 const frameStyle = computed(() => {
-  const { color, bleedWidth, bleedHeight } = props.cardSet.data
+  const { bleedWidth, bleedHeight } = props.cardSet.data
   const bleed = `${bleedHeight}mm ${bleedWidth}mm`
   return {
     ...cardFormatStyle(props.cardSet),
     zoom: props.zoom,
-    backgroundColor: color,
+    backgroundColor: props.cardSet.data[colorFieldOf(props.side)],
     outlineColor: props.highlightColor,
     padding: props.showBleed ? bleed : 0,
     clipPath: props.showBleed

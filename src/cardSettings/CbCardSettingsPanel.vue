@@ -64,12 +64,13 @@
 
           <div class="animate-cb-rise flex flex-col gap-3" :style="riseDelay(3)">
             <CbSettingsHeading>{{ dictionary.cardEditor.colorGroup }}</CbSettingsHeading>
-            <!-- Beim Ziehen nur zeigen, gespeichert wird bei change. -->
+            <!-- Die Farbe der gezeigten Seite. Beim Ziehen nur zeigen, gespeichert
+                 wird bei change. -->
             <CbColorPicker
-              :model-value="cardSet.data.color"
+              :model-value="cardSet.data[colorFieldOf(side)]"
               :label="dictionary.cardEditor.pickColor"
-              @update:model-value="(color) => previewCardSetColor(cardSet, color)"
-              @change="(color) => changeCardSetColor(cardSet, color)"
+              @update:model-value="(color) => previewCardSetColor(cardSet, side, color)"
+              @change="(color) => changeCardSetColor(cardSet, side, color)"
             />
           </div>
 
@@ -131,7 +132,7 @@ import CbCornerRadiusFields from '../components/molecules/CbCornerRadiusFields.v
 import CbNumberInput from '../components/molecules/CbNumberInput.vue'
 import CbSizeFields from '../components/molecules/CbSizeFields.vue'
 import { cardCornerRadiiOf, changeCardCornerRadii } from '../card/cardFormat'
-import type { Card, CardSet } from '../cardSets/cardSets'
+import { colorFieldOf, type Card, type CardSet, type CardSide } from '../cardSets/cardSets'
 import {
   changeCardSetBleed,
   changeCardSetColor,
@@ -146,8 +147,8 @@ import { changePrintCount } from '../printCount/changePrintCount'
 // groups are only built once it is really on screen, otherwise their entrance
 // would already be over by the time anyone can see it.
 // card ist die offene Karte, cardSet ihr Set – seine Elemente sind die Ebenen,
-// die Liste stellt sie beim Sortieren um.
-defineProps<{ isVisible: boolean; card: Card; cardSet: CardSet }>()
+// die Liste stellt sie beim Sortieren um. side ist die Seite, die der Editor zeigt.
+defineProps<{ isVisible: boolean; card: Card; cardSet: CardSet; side: CardSide }>()
 
 const activeTab = ref('settings')
 
@@ -157,8 +158,9 @@ function riseDelay(step: number) {
   return { animationDelay: `${step * 60}ms` }
 }
 
-// Die Druckanzahl gehört zur Karte, Größe, Ecken, Farbe und Anschnitt gehören
-// zum Set. Die Einheit lebt vorerst nur im Panel und ändert noch nichts.
+// Die Druckanzahl gehört zur Karte, Größe, Ecken und Anschnitt gehören zum Set
+// (beide Seiten), die Farbe zur Seite des Sets. Die Einheit lebt vorerst nur im
+// Panel und ändert noch nichts.
 const unit = ref('mm')
 
 const units = computed(() => [

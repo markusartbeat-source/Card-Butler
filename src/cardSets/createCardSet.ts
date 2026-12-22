@@ -20,10 +20,11 @@ function defaultCardSetColor() {
 }
 
 /** Legt im Projekt ein Kartenset mit einer Karte an und nimmt es in die Liste
- *  auf. Sein Name zählt von den vorhandenen Sets weiter. Liefert das neue Set
- *  oder null –
+ *  auf. Sein Name zählt von den vorhandenen Sets weiter, beide Seiten haben
+ *  dieselbe Farbe. Liefert das neue Set oder null –
  *  Fehler meldet schon die Poststelle per Toast. */
 export async function createCardSet(projectId: string) {
+  const color = defaultCardSetColor()
   try {
     const cardSetResource = await postOffice.cardSets.createCardSet(
       projectId,
@@ -31,7 +32,8 @@ export async function createCardSet(projectId: string) {
         name: dictionary.cardSets.cardSetName((cardSets.value?.length ?? 0) + 1),
         width: cardFormat.value.width,
         height: cardFormat.value.height,
-        color: defaultCardSetColor(),
+        color,
+        backColor: color,
         bleedWidth: defaultBleed,
         bleedHeight: defaultBleed,
         cornerRadii: uniformCornerRadii(cardFormat.value.cornerRadius),

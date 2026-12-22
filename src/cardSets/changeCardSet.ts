@@ -2,7 +2,7 @@ import { ApiError } from '../api/postOffice/apiError'
 import { postOffice } from '../api/postOffice/postOffice'
 import { sizeWithChangedSide } from '../card/sizeWithChangedSide'
 import { cardCollectionInputFromData, cardSetDataFromResource } from './cardSetModel'
-import type { CardSet, CardSetData } from './cardSets'
+import { colorFieldOf, type CardSet, type CardSetData, type CardSide } from './cardSets'
 import { reloadCardSet } from './loadCardSets'
 
 /** Ändert Einstellungen eines Sets: sofort auf allen seinen Karten, dann im
@@ -19,10 +19,9 @@ export async function changeCardSet(cardSet: CardSet, changes: Partial<CardSetDa
     // Steht schon alles so im Backend (z.B. Farbwähler ohne neue Farbe
     // geschlossen), geht nichts raus – das spart Versionen und 412.
     if (JSON.stringify(changedData) === JSON.stringify(data)) return true
-    // Die Farbe im Frontend ist die der Vorderseite; die Rückseite behält ihre.
     const saved = await postOffice.cardSets.updateCardSet(
       cardSet.id,
-      cardCollectionInputFromData(changedData, cardSetResource.template.back.backgroundColor),
+      cardCollectionInputFromData(changedData),
       cardSetResource.version,
     )
     cardSet.version = saved.version
@@ -52,15 +51,15 @@ export function changeCardSetSize(
   return changeCardSet(cardSet, { width: size.width, height: size.height })
 }
 
-/** Zeigt die Farbe sofort auf allen Karten des Sets – z.B. beim Ziehen im
- *  Farbwähler. changeCardSetColor speichert danach einmal. */
-export function previewCardSetColor(cardSet: CardSet, color: string) {
-  cardSet.data.color = color
+/** Zeigt die Farbe einer Seite sofort auf allen Karten des Sets – z.B. beim
+ *  Ziehen im Farbwähler. changeCardSetColor speichert danach einmal. */
+export function previewCardSetColor(cardSet: CardSet, side: CardSide, color: string) {
+  cardSet.data[colorFieldOf(side)] = color
 }
 
-/** Die Farbe der Karten, auch im Anschnitt. */
-export function changeCardSetColor(cardSet: CardSet, color: string) {
-  return changeCardSet(cardSet, { color })
+/** Die Farbe einer Seite der Karten, auch im Anschnitt. */
+export function changeCardSetColor(cardSet: CardSet, side: CardSide, color: string) {
+  return changeCardSet(cardSet, side === 'back' ? { backColor: color } : { color })
 }
 
 /** Neuer Anschnitt einer Seite in mm: Breite gilt links und rechts je, Höhe

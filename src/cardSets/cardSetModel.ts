@@ -10,22 +10,18 @@ import type { Card, CardSet, CardSetData, CardSetElement, CardSide } from './car
 // Nur der Bearbeitungszustand der UI wird aufgebaut. Die API-Objekte behalten
 // ihre aktuelle Fachstruktur; es gibt keine Rueckabbildung ins alte API-Format.
 
-/** Die Einstellungen eines Sets aus dem Backend, flach für die Oberfläche. Das
- *  Frontend kennt je Set eine Farbe – die der Vorderseite. */
+/** Die Einstellungen eines Sets aus dem Backend, flach für die Oberfläche. */
 export function cardSetDataFromResource({ name, template }: CardCollectionResource): CardSetData {
   const { width, height, bleedWidth, bleedHeight, cornerRadii } = template.format
   const color = template.front.backgroundColor
-  return { name, width, height, color, bleedWidth, bleedHeight, cornerRadii }
+  const backColor = template.back.backgroundColor
+  return { name, width, height, color, backColor, bleedWidth, bleedHeight, cornerRadii }
 }
 
 /** Die flachen Einstellungen eines Sets so, wie das Backend sie zum Anlegen und
- *  Ändern erwartet. Die Rückseite hat eine eigene Farbe, ohne Angabe die der
- *  Vorderseite. */
-export function cardCollectionInputFromData(
-  data: CardSetData,
-  backColor = data.color,
-): CardCollectionInput {
-  const { name, width, height, color, bleedWidth, bleedHeight, cornerRadii } = data
+ *  Ändern erwartet. */
+export function cardCollectionInputFromData(data: CardSetData): CardCollectionInput {
+  const { name, width, height, color, backColor, bleedWidth, bleedHeight, cornerRadii } = data
   return {
     name,
     template: {

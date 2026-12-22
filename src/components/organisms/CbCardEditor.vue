@@ -107,6 +107,7 @@
         :is-visible="areControlsVisible"
         :card="card"
         :card-set="cardSet"
+        :side="side"
       />
     </div>
 
