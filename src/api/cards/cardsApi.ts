@@ -32,14 +32,13 @@ function loadCardETag(cardId: string) {
 }
 
 /** Ändert Druckanzahl und/oder Platz einer Karte, fehlende Felder bleiben. Die
- *  anderen Karten des Sets rücken dabei nach – ihre Versionen steigen. `version`
- *  ist der Stand, den der Aufrufer kennt – ist er veraltet, antwortet das
- *  Backend mit 412. */
-function updateCard(cardId: string, change: Partial<CardData>, version: number) {
+ *  anderen Karten des Sets rücken dabei nach. `eTag` ist das aus loadCardETag –
+ *  ist es veraltet, antwortet das Backend mit 412. */
+function updateCard(cardId: string, change: Partial<CardData>, eTag: string) {
   return postOffice.request<CardResource>(`/api/cards/${encodeURIComponent(cardId)}`, {
     method: 'PUT',
     body: change,
-    version,
+    eTag,
   })
 }
 

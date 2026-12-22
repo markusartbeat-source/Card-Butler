@@ -1,9 +1,7 @@
-import { ApiError } from '../api/postOffice/apiError'
 import { postOffice } from '../api/postOffice/postOffice'
-import { queueCardChange } from './cardChangeQueue'
 import type { Card, CardSet } from './cardSets'
-import { reloadCardSet } from './loadCardSets'
 import { reloadCardVersionsAndPositions } from './reloadCardVersionsAndPositions'
+import { writeCard } from './writeCard'
 
 /** Der Platz im Backend direkt hinter dem neuen Vorgänger – ohne Vorgänger ganz
  *  vorn. So stimmt er auch, wenn das Backend noch Karten kennt, die hier schon
@@ -15,13 +13,14 @@ function positionBehind(previousCard: Card | undefined, card: Card) {
 }
 
 /** Speichert den neuen Platz einer gezogenen Karte – im Set steht sie da schon.
- *  Die anderen rücken im Backend nach, darum werden danach alle Versionen und
- *  Plätze nachgeladen. Läuft hinter allen Änderungen an Karten des Sets; die
- *  Karte wird erst dann gesucht. Fehler meldet schon die Poststelle per Toast. */
+ *  Die anderen rücken im Backend nach, darum werden danach alle Plätze
+ *  nachgeladen. Läuft hinter allen Änderungen an Karten des Sets; die Karte
+ *  wird erst dann gesucht. */
 export function moveCard(cardSet: CardSet, cardId: string) {
-  return queueCardChange(
-    cardSet.cards.map((card) => card.id),
-    async () => {
+  return writeCard(
+    cardSet,
+    cardId,
+    async (eTag) => {
       const index = cardSet.cards.findIndex((card) => card.id === cardId)
       const card = cardSet.cards[index]
       if (!card) return
@@ -29,13 +28,9 @@ export function moveCard(cardSet: CardSet, cardId: string) {
       const position = positionBehind(cardSet.cards[index - 1], card)
       if (position === card.position) return
 
-      try {
-        await postOffice.cards.updateCard(cardId, { position }, card.version)
-        await reloadCardVersionsAndPositions(cardSet)
-      } catch (error) {
-        // Jemand anderes hat eine Karte des Sets inzwischen geändert oder gelöscht.
-        if (error instanceof ApiError && [404, 412].includes(error.status)) await reloadCardSet(cardSet)
-      }
+      await postOffice.cards.updateCard(cardId, { position }, eTag)
+      await reloadCardVersionsAndPositions(cardSet)
     },
+    cardSet.cards.map((card) => card.id),
   )
 }

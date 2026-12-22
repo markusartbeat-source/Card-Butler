@@ -61,6 +61,11 @@ export type CardSet = {
 // Die Kartensets des geöffneten Projekts. null, solange sie nicht geladen sind.
 export const cardSets = ref<CardSet[] | null>(null)
 
+/** Das Set, in dem die Karte steht. */
+export function findCardSetOfCard(cardId: string) {
+  return cardSets.value?.find((cardSet) => cardSet.cards.some((card) => card.id === cardId))
+}
+
 /** Das Set, dem das Element gehört. */
 export function findCardSetOfElement(elementId: string) {
   return cardSets.value?.find((cardSet) =>

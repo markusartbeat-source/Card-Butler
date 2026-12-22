@@ -1,8 +1,6 @@
-import { ApiError } from '../api/postOffice/apiError'
 import { postOffice } from '../api/postOffice/postOffice'
-import { queueCardChange } from '../cardSets/cardChangeQueue'
-import { cardSets, type Card } from '../cardSets/cardSets'
-import { reloadCardSet } from '../cardSets/loadCardSets'
+import { findCardSetOfCard, type Card } from '../cardSets/cardSets'
+import { writeCard } from '../cardSets/writeCard'
 
 // 0 heißt: Die Karte wird nicht gedruckt. Mehr als 99-mal geht nicht.
 export const minPrintCount = 0
@@ -29,22 +27,15 @@ export function changePrintCount(card: Card, printCount: number) {
   waitingSaves.set(card.id, setTimeout(save, pauseInMilliseconds))
 }
 
-/** Schickt die neueste Druckanzahl ins Backend. Die anderen Karten rücken dabei
- *  nicht, nur diese bekommt eine neue Version. Die Karte wird erst gesucht, wenn
- *  sie an der Reihe ist: Wurde ihr Set inzwischen neu geladen, ist sie ein neues
- *  Objekt. Fehler meldet schon die Poststelle per Toast. */
+/** Schickt die neueste Druckanzahl ins Backend; die anderen Karten rücken dabei
+ *  nicht. Die Karte wird erst gesucht, wenn sie an der Reihe ist: Wurde ihr Set
+ *  inzwischen neu geladen, ist sie ein neues Objekt. */
 function savePrintCount(cardId: string) {
-  return queueCardChange([cardId], async () => {
-    const cardSet = cardSets.value?.find((cardSet) => cardSet.cards.some((card) => card.id === cardId))
-    const card = cardSet?.cards.find((card) => card.id === cardId)
-    if (!cardSet || !card) return
+  const cardSet = findCardSetOfCard(cardId)
+  if (!cardSet) return
 
-    try {
-      const { printCount, version } = card
-      card.version = (await postOffice.cards.updateCard(cardId, { printCount }, version)).version
-    } catch (error) {
-      // Jemand anderes hat die Karte inzwischen geändert oder gelöscht.
-      if (error instanceof ApiError && [404, 412].includes(error.status)) await reloadCardSet(cardSet)
-    }
+  writeCard(cardSet, cardId, async (eTag) => {
+    const card = cardSet.cards.find((card) => card.id === cardId)
+    if (card) await postOffice.cards.updateCard(cardId, { printCount: card.printCount }, eTag)
   })
 }
