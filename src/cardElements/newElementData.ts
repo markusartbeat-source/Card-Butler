@@ -30,7 +30,6 @@ const newElementDataByTool: Partial<Record<CardTool, () => NewElementDefaults>> 
     type: 'SQUARE',
     width: 20,
     height: 20,
-    radius: 0,
     ...shapeAppearanceDefaults,
   }),
   circle: () => ({

@@ -1,5 +1,6 @@
 // Alles, was das Backend über Elemente weiß und mit ihnen macht. Elemente
 // gehören zum Kartenset und gelten für alle seine Karten.
+import type { CornerRadii } from '../../card/cornerRadii'
 import type { Resource } from '../postOffice/resource'
 import { postOffice } from '../postOffice/transport'
 
@@ -17,9 +18,13 @@ export type ElementData = {
   opacity: number
   width: number
   height: number
+  /** Einheit von width und height, das Backend nimmt ohne Angabe mm. */
+  sizeUnit?: 'mm' | 'px' | 'cm' | 'm'
   alignment: { horizontal: HorizontalAlignment; vertical: VerticalAlignment }
   position: { x: number; y: number }
   radius?: number | null
+  /** Ecken von Viereck und Bild, ohne Angabe beim Anlegen alle 0. */
+  cornerRadii?: CornerRadii | null
   color?: string | null
   border?: { color: string; lineType: 'SOLID' | 'DASHED'; width: number } | null
   text?: string | null
@@ -36,10 +41,11 @@ export type ElementData = {
 
 export type ElementResource = Resource<ElementData> & { cardCollectionId: string }
 
-/** Legt in einem Kartenset ein Element an. */
+/** Legt in einem Kartenset ein Element an – auf der Vorderseite, eine andere
+ *  kennt das Frontend noch nicht. */
 function createElement(cardSetId: string, data: ElementData) {
   return postOffice.request<ElementResource>(
-    `/api/sets/${encodeURIComponent(cardSetId)}/elements`,
+    `/api/card-collections/${encodeURIComponent(cardSetId)}/sides/front/elements`,
     { method: 'POST', body: data },
   )
 }
