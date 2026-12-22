@@ -1,5 +1,7 @@
 import { postOffice } from '../api/postOffice/postOffice'
 import { cardFormat } from '../card/cardFormat'
+import { uniformCornerRadii } from '../card/cornerRadii'
+import { cardCollectionInputFromData } from './cardSetModel'
 import { cardSetFromResource, cardSets } from './cardSets'
 import { createCard } from './createCard'
 
@@ -23,14 +25,18 @@ function defaultCardSetColor() {
  *  Fehler meldet schon die Poststelle per Toast. */
 export async function createCardSet(projectId: string) {
   try {
-    const cardSetResource = await postOffice.cardSets.createCardSet(projectId, {
-      name: dictionary.cardSets.cardSetName((cardSets.value?.length ?? 0) + 1),
-      width: cardFormat.value.width,
-      height: cardFormat.value.height,
-      color: defaultCardSetColor(),
-      bleedWidth: defaultBleed,
-      bleedHeight: defaultBleed,
-    })
+    const cardSetResource = await postOffice.cardSets.createCardSet(
+      projectId,
+      cardCollectionInputFromData({
+        name: dictionary.cardSets.cardSetName((cardSets.value?.length ?? 0) + 1),
+        width: cardFormat.value.width,
+        height: cardFormat.value.height,
+        color: defaultCardSetColor(),
+        bleedWidth: defaultBleed,
+        bleedHeight: defaultBleed,
+        cornerRadii: uniformCornerRadii(cardFormat.value.cornerRadius),
+      }),
+    )
 
     // Die Karte kommt dazu, bevor das Set erscheint – so steht es gleich
     // vollständig da. Klappt das nicht, zeigt es das Set trotzdem: Es gibt es ja.

@@ -1,6 +1,7 @@
 import { ref } from 'vue'
-import type { CardSetData, FullCardSet } from '../api/cardSets/cardSetsApi'
+import type { FullCardSet } from '../api/cardSets/cardSetsApi'
 import type { ElementData } from '../api/elements/elementsApi'
+import type { CornerRadii } from '../card/cornerRadii'
 import type { CardElementValues } from '../cardElements/cardValues'
 import { rememberImages } from '../images/knownImages'
 import { inRememberedLayerOrder } from '../layers/layerOrder'
@@ -32,10 +33,23 @@ export type CardSetElement = {
   rotation: number
 }
 
+// Die gemeinsamen Einstellungen eines Kartensets, flach für die Oberfläche –
+// das Backend verschachtelt sie (cardSetModel.ts übersetzt). Maße in mm.
+export type CardSetData = {
+  name: string
+  width: number
+  height: number
+  /** Hintergrundfarbe der Karten als `#RRGGBB` oder `#RRGGBBAA`. */
+  color: string
+  bleedWidth: number
+  bleedHeight: number
+  cornerRadii: CornerRadii
+}
+
 // A project has many card sets, each with its own cards. Header, project page
 // and the sets panel all read from this one list.
 // data sind die Einstellungen des Sets aus dem Backend (Name, Maße, Farbe,
-// Anschnitt), die Version geht beim Ändern als If-Match mit.
+// Anschnitt, Ecken), die Version geht beim Ändern als If-Match mit.
 export type CardSet = {
   id: string
   version: number

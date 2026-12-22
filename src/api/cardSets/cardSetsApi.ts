@@ -8,19 +8,6 @@ import type { Resource } from '../postOffice/resource'
 import { postOffice } from '../postOffice/transport'
 import type { ValueResource } from '../values/valuesApi'
 
-// Die gemeinsamen Einstellungen eines Kartensets. Maße in mm.
-export type CardSetData = {
-  name: string
-  width: number
-  height: number
-  /** Hintergrundfarbe der Karten als `#RRGGBB` oder `#RRGGBBAA`. */
-  color: string
-  bleedWidth: number
-  bleedHeight: number
-}
-
-export type CardSetResource = Resource<CardSetData>
-
 // Größe, Anschnitt und Ecken der Karten eines Sets, in mm.
 export type CardCollectionFormat = {
   width: number
@@ -44,6 +31,17 @@ export type CardCollectionResource = Resource<{
   template: { format: CardCollectionFormat; front: CardCollectionSide; back: CardCollectionSide }
 }>
 
+// Was beim Anlegen und Ändern eines Kartensets mitgeht. Je Seite nur die Farbe:
+// Elemente schreibt man einzeln, alles Weitere lehnt das Backend ab.
+export type CardCollectionInput = {
+  name: string
+  template: {
+    format: CardCollectionFormat
+    front: { backgroundColor: string }
+    back: { backgroundColor: string }
+  }
+}
+
 // Ein Kartenset mit allem, was dazugehört, auf einem Stand (im Backend
 // „Snapshot“). Das Backend liefert noch mehr (revision, comments) – hier steht
 // nur, was die App schon nutzt.
@@ -64,10 +62,10 @@ function loadCardSets(projectId: string) {
 }
 
 /** Legt im Projekt ein Kartenset an. */
-function createCardSet(projectId: string, cardSetData: CardSetData) {
+function createCardSet(projectId: string, input: CardCollectionInput) {
   return postOffice.request<CardCollectionResource>(
-    `/api/projects/${encodeURIComponent(projectId)}/sets`,
-    { method: 'POST', body: cardSetData },
+    `/api/projects/${encodeURIComponent(projectId)}/card-collections`,
+    { method: 'POST', body: input },
   )
 }
 
@@ -79,27 +77,27 @@ function loadFullCardSet(cardSetId: string) {
   )
 }
 
-/** Lädt ein Kartenset ohne Karten und Elemente, z.B. um seine aktuelle Version
- *  zu erfahren. */
+/** Lädt ein Kartenset ohne Karten, z.B. um seine aktuelle Version zu erfahren. */
 function loadCardSet(cardSetId: string) {
-  return postOffice.request<CardSetResource>(`/api/sets/${encodeURIComponent(cardSetId)}`)
+  return postOffice.request<CardCollectionResource>(
+    `/api/card-collections/${encodeURIComponent(cardSetId)}`,
+  )
 }
 
 /** Ersetzt die Einstellungen eines Kartensets komplett. `version` ist der Stand,
  *  den der Aufrufer kennt – ist er veraltet, antwortet das Backend mit 412. Jede
  *  Änderung an Karten, Elementen und Werten des Sets erhöht ihn. */
-function updateCardSet(cardSetId: string, cardSetData: CardSetData, version: number) {
-  return postOffice.request<CardSetResource>(`/api/sets/${encodeURIComponent(cardSetId)}`, {
-    method: 'PUT',
-    body: cardSetData,
-    version,
-  })
+function updateCardSet(cardSetId: string, input: CardCollectionInput, version: number) {
+  return postOffice.request<CardCollectionResource>(
+    `/api/card-collections/${encodeURIComponent(cardSetId)}`,
+    { method: 'PUT', body: input, version },
+  )
 }
 
 /** Löscht ein Kartenset samt Karten und Elementen. `version` wie bei
  *  updateCardSet. */
 function deleteCardSet(cardSetId: string, version: number) {
-  return postOffice.request<void>(`/api/sets/${encodeURIComponent(cardSetId)}`, {
+  return postOffice.request<void>(`/api/card-collections/${encodeURIComponent(cardSetId)}`, {
     method: 'DELETE',
     version,
   })

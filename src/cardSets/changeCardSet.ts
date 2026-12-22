@@ -1,8 +1,8 @@
-import type { CardSetData } from '../api/cardSets/cardSetsApi'
 import { ApiError } from '../api/postOffice/apiError'
 import { postOffice } from '../api/postOffice/postOffice'
 import { sizeWithChangedSide } from '../card/sizeWithChangedSide'
-import type { CardSet } from './cardSets'
+import { cardCollectionInputFromData, cardSetDataFromResource } from './cardSetModel'
+import type { CardSet, CardSetData } from './cardSets'
 import { reloadCardSet } from './loadCardSets'
 
 /** Ändert Einstellungen eines Sets: sofort auf allen seinen Karten, dann im
@@ -13,13 +13,18 @@ import { reloadCardSet } from './loadCardSets'
 export async function changeCardSet(cardSet: CardSet, changes: Partial<CardSetData>) {
   Object.assign(cardSet.data, changes)
   try {
-    const { version, name, width, height, color, bleedWidth, bleedHeight } = await postOffice.cardSets.loadCardSet(cardSet.id)
-    const data: CardSetData = { name, width, height, color, bleedWidth, bleedHeight }
+    const cardSetResource = await postOffice.cardSets.loadCardSet(cardSet.id)
+    const data = cardSetDataFromResource(cardSetResource)
     const changedData = { ...data, ...changes }
     // Steht schon alles so im Backend (z.B. Farbwähler ohne neue Farbe
     // geschlossen), geht nichts raus – das spart Versionen und 412.
     if (JSON.stringify(changedData) === JSON.stringify(data)) return true
-    const saved = await postOffice.cardSets.updateCardSet(cardSet.id, changedData, version)
+    // Die Farbe im Frontend ist die der Vorderseite; die Rückseite behält ihre.
+    const saved = await postOffice.cardSets.updateCardSet(
+      cardSet.id,
+      cardCollectionInputFromData(changedData, cardSetResource.template.back.backgroundColor),
+      cardSetResource.version,
+    )
     cardSet.version = saved.version
     return true
   } catch (error) {
