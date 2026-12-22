@@ -7,6 +7,7 @@
     :card="selectedCard"
     :card-set="selectedCardSet"
     :grid-card="selectedCardBox"
+    :side="selectedCardSide"
     @close="selectedCardId = null"
   />
 
@@ -211,7 +212,7 @@ import CbCardEditor from '../components/organisms/CbCardEditor.vue'
 import CbExportDialog from '../export/CbExportDialog.vue'
 import CbCardSetHeading from '../cardSets/CbCardSetHeading.vue'
 import CbCardSetsPanel from '../cardSets/CbCardSetsPanel.vue'
-import { cardSetIdToShow, cardSets, type CardSet } from '../cardSets/cardSets'
+import { cardSetIdToShow, cardSets, type CardSet, type CardSide } from '../cardSets/cardSets'
 import { createCard } from '../cardSets/createCard'
 import { flashCardSetsPanel } from '../cardSets/panelVisibility'
 import { cardSetElementId, scrollToCardSetSection } from '../cardSets/scrollToCardSetSection'
@@ -351,10 +352,13 @@ const selectedCardSet = computed(() =>
 // Die angeklickte Karte in der Übersicht – dort startet und landet der Flug des
 // Editors.
 const selectedCardBox = ref<HTMLElement | null>(null)
+// Die Seite, die das Raster beim Klick zeigt – sie öffnet der Editor.
+const selectedCardSide = ref<CardSide>('front')
 
 function selectCard(id: string, event: MouseEvent) {
   if (isDragging.value) return
   selectedCardBox.value = event.currentTarget as HTMLElement
+  selectedCardSide.value = showingCardBacks.value ? 'back' : 'front'
   selectedCardId.value = id
 }
 

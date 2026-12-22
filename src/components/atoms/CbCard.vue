@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CardElementValues } from '../../cardElements/cardValues'
-import type { CardSet, CardSetElement } from '../../cardSets/cardSets'
+import type { CardSet, CardSetElement, CardSide } from '../../cardSets/cardSets'
 import { cardFormatStyle, gridZoom } from '../../card/cardFormat'
 import CbCardElement from '../../cardElements/CbCardElement.vue'
 import { endShine, shiningElementId } from '../../cardElements/elementShine'
@@ -70,7 +70,7 @@ const props = withDefaults(
     highlightColor?: string
     values?: CardElementValues
     highlightSearch?: boolean
-    side?: 'front' | 'back'
+    side?: CardSide
     markEmptyElements?: boolean
     editableElements?: boolean
   }>(),

@@ -8,6 +8,9 @@ import { inRememberedLayerOrder } from '../layers/layerOrder'
 import { cardSetFromSnapshot } from './cardSetModel'
 export { cardSetFromResource, cardSetElementFromResource, cardFromResource } from './cardSetModel'
 
+// Eine Seite der Karte.
+export type CardSide = 'front' | 'back'
+
 export type Card = {
   id: string
   /** Platz der Karte in ihrem Set laut Backend, 0 = vorn. */

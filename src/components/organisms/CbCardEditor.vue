@@ -40,6 +40,7 @@
             :elements="cardSet.elements"
             :card-set="cardSet"
             :values="card.values"
+            :side="side"
             :zoom="editorZoom"
             show-bleed
             show-cut-line
@@ -155,7 +156,7 @@ import {
 import CbPrintCountOverlay from '../../printCount/CbPrintCountOverlay.vue'
 import { changePrintCountByWheel } from '../../printCount/changePrintCountByWheel'
 import { printCountOverlayCardId } from '../../printCount/printCountOverlayState'
-import type { Card, CardSet } from '../../cardSets/cardSets'
+import type { Card, CardSet, CardSide } from '../../cardSets/cardSets'
 import type { ElementType } from '../../api/elements/elementsApi'
 
 const props = defineProps<{
@@ -164,6 +165,8 @@ const props = defineProps<{
   cardSet: CardSet
   // Die Karte in der Übersicht – dort startet und landet der Flug.
   gridCard: HTMLElement
+  // Die Seite, die der Editor zeigt.
+  side: CardSide
 }>()
 
 const emit = defineEmits<{ close: [] }>()
