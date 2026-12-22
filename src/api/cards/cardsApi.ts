@@ -11,20 +11,15 @@ export type CardResource = Resource<CardData> & { cardCollectionId: string }
  *  gedruckt, ohne Platz kommt sie ans Ende; die Karten dahinter rücken nach –
  *  ihre Versionen steigen. */
 function createCard(cardSetId: string, card: Partial<CardData>) {
-  return postOffice.request<CardResource>(`/api/sets/${encodeURIComponent(cardSetId)}/cards`, {
-    method: 'POST',
-    body: card,
-  })
+  return postOffice.request<CardResource>(
+    `/api/card-collections/${encodeURIComponent(cardSetId)}/cards`,
+    { method: 'POST', body: card },
+  )
 }
 
 /** Lädt eine Karte, z.B. um ihre aktuelle Version zu erfahren. */
 function loadCard(cardId: string) {
   return postOffice.request<CardResource>(`/api/cards/${encodeURIComponent(cardId)}`)
-}
-
-/** Lädt alle Karten eines Kartensets, sortiert nach position. */
-function loadCards(cardSetId: string) {
-  return postOffice.request<CardResource[]>(`/api/sets/${encodeURIComponent(cardSetId)}/cards`)
 }
 
 /** Ändert Druckanzahl und/oder Platz einer Karte, fehlende Felder bleiben. Die
@@ -49,4 +44,4 @@ function deleteCard(cardId: string, version: number) {
 }
 
 /** Fach `cards` der Poststelle, Aufruf als `postOffice.cards.…()`. */
-export const cardsApi = { createCard, loadCard, loadCards, updateCard, deleteCard }
+export const cardsApi = { createCard, loadCard, updateCard, deleteCard }
