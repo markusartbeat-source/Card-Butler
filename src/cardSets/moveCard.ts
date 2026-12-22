@@ -1,6 +1,6 @@
 import { postOffice } from '../api/postOffice/postOffice'
 import type { Card, CardSet } from './cardSets'
-import { reloadCardVersionsAndPositions } from './reloadCardVersionsAndPositions'
+import { reloadCardPositions } from './reloadCardPositions'
 import { writeCard } from './writeCard'
 
 /** Der Platz im Backend direkt hinter dem neuen Vorgänger – ohne Vorgänger ganz
@@ -29,7 +29,7 @@ export function moveCard(cardSet: CardSet, cardId: string) {
       if (position === card.position) return
 
       await postOffice.cards.updateCard(cardId, { position }, eTag)
-      await reloadCardVersionsAndPositions(cardSet)
+      await reloadCardPositions(cardSet)
     },
     cardSet.cards.map((card) => card.id),
   )

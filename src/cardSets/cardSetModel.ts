@@ -47,8 +47,8 @@ export function cardSetElementFromResource(source: ElementResource): CardSetElem
 }
 
 export function cardFromResource(source: CardResource): Card {
-  const { id, version, position, printCount } = source
-  return { id, version, position, printCount, values: {} }
+  const { id, position, printCount } = source
+  return { id, position, printCount, values: {} }
 }
 
 export function cardSetFromSnapshot(snapshot: FullCardSet): CardSet {

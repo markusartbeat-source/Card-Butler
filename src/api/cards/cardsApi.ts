@@ -8,18 +8,12 @@ export type CardData = { printCount: number; position: number }
 export type CardResource = Resource<CardData> & { cardCollectionId: string }
 
 /** Legt in einem Kartenset eine Karte an. Ohne Druckanzahl wird sie einmal
- *  gedruckt, ohne Platz kommt sie ans Ende; die Karten dahinter rücken nach –
- *  ihre Versionen steigen. */
+ *  gedruckt, ohne Platz kommt sie ans Ende; die Karten dahinter rücken nach. */
 function createCard(cardSetId: string, card: Partial<CardData>) {
   return postOffice.request<CardResource>(
     `/api/card-collections/${encodeURIComponent(cardSetId)}/cards`,
     { method: 'POST', body: card },
   )
-}
-
-/** Lädt eine Karte, z.B. um ihre aktuelle Version zu erfahren. */
-function loadCard(cardId: string) {
-  return postOffice.request<CardResource>(`/api/cards/${encodeURIComponent(cardId)}`)
 }
 
 /** Lädt das aktuelle ETag einer Karte – ein Fingerabdruck der ganzen Karte samt
@@ -52,4 +46,4 @@ function deleteCard(cardId: string, eTag: string) {
 }
 
 /** Fach `cards` der Poststelle, Aufruf als `postOffice.cards.…()`. */
-export const cardsApi = { createCard, loadCard, loadCardETag, updateCard, deleteCard }
+export const cardsApi = { createCard, loadCardETag, updateCard, deleteCard }

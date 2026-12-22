@@ -1,5 +1,5 @@
 // Je Karte die zuletzt angestoßene Änderung im Backend. Jede Änderung an einer
-// Karte oder ihren Werten erhöht ihre Version – zwei gleichzeitig gäben 412.
+// Karte oder ihren Werten ändert ihr ETag – zwei gleichzeitig gäben 412.
 const latestChangeByCardId = new Map<string, Promise<unknown>>()
 
 /** Führt eine Änderung an diesen Karten erst aus, wenn deren vorige Änderungen

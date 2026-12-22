@@ -1,11 +1,11 @@
 import { postOffice } from '../api/postOffice/postOffice'
 import { queueCardChange } from './cardChangeQueue'
 import { cardFromResource, type CardSet } from './cardSets'
-import { reloadCardVersionsAndPositions } from './reloadCardVersionsAndPositions'
+import { reloadCardPositions } from './reloadCardPositions'
 
 /** Legt vorn im Set eine Karte an – dort steht der „Neue Karte“-Button. Die
- *  anderen rücken im Backend nach, darum werden danach ihre Versionen und Plätze
- *  nachgeladen. Läuft hinter allen Änderungen an Karten des Sets.
+ *  anderen rücken im Backend nach, darum werden danach ihre Plätze nachgeladen.
+ *  Läuft hinter allen Änderungen an Karten des Sets.
  *  Liefert, ob das geklappt hat – Fehler meldet schon die Poststelle per Toast. */
 export function createCard(cardSet: CardSet) {
   return queueCardChange(
@@ -18,7 +18,7 @@ export function createCard(cardSet: CardSet) {
         return false
       }
       // Die Karte gibt es jetzt; scheitert nur das Nachladen, meldet das die Poststelle.
-      await reloadCardVersionsAndPositions(cardSet).catch(() => {})
+      await reloadCardPositions(cardSet).catch(() => {})
       return true
     },
   )

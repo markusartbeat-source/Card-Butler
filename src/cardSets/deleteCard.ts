@@ -1,6 +1,6 @@
 import { postOffice } from '../api/postOffice/postOffice'
 import type { Card, CardSet } from './cardSets'
-import { reloadCardVersionsAndPositions } from './reloadCardVersionsAndPositions'
+import { reloadCardPositions } from './reloadCardPositions'
 import { writeCard } from './writeCard'
 
 /** Löscht eine Karte im Backend – aus dem Set ist sie da schon raus. Die Karten
@@ -13,7 +13,7 @@ export function deleteCard(cardSet: CardSet, card: Card) {
     async (eTag) => {
       await postOffice.cards.deleteCard(card.id, eTag)
       // Die Karte ist weg; scheitert nur das Nachladen, meldet das die Poststelle.
-      await reloadCardVersionsAndPositions(cardSet).catch(() => {})
+      await reloadCardPositions(cardSet).catch(() => {})
     },
     [card.id, ...cardSet.cards.map(({ id }) => id)],
   )
