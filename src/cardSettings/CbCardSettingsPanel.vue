@@ -54,10 +54,8 @@
 
           <div class="animate-cb-rise flex flex-col gap-3" :style="riseDelay(2)">
             <CbSettingsHeading>{{ dictionary.cardEditor.cornersGroup }}</CbSettingsHeading>
-            <!-- Die Ecken merkt sich nur der Browser. -->
             <CbCornerRadiusFields
               :radii="cardCornerRadiiOf(cardSet.id)"
-              :class="notStoredClass"
               @change="(radii) => changeCardCornerRadii(cardSet.id, radii)"
             />
           </div>

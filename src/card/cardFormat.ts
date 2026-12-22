@@ -1,6 +1,6 @@
 import { ref } from 'vue'
-import { refStoredInBrowser } from '../browserStorage/refStoredInBrowser'
-import type { CardSet } from '../cardSets/cardSets'
+import { changeCardSet } from '../cardSets/changeCardSet'
+import { cardSets, type CardSet } from '../cardSets/cardSets'
 import { cornerRadiiStyle, uniformCornerRadii, type CornerRadii } from './cornerRadii'
 
 // Wie groß eine Karte ist, in Millimetern – so misst man gedruckte Karten.
@@ -10,18 +10,19 @@ export type CardFormat = { width: number; height: number; cornerRadius: number }
 // eigene Breite und Höhe (CardSetData) und seine eigenen Ecken.
 export const cardFormat = ref<CardFormat>({ width: 63, height: 88, cornerRadius: 3 })
 
-// Das Backend kennt am Set noch keine Ecken. Die merkt sich deshalb der Browser,
-// je Set-id. Nur über diese beiden Funktionen lesen und setzen: Dann bleibt der
-// spätere Umzug ins Backend klein.
-const cardCornerRadii = refStoredInBrowser<Record<string, CornerRadii>>('cardCornerRadii', {})
+function findCardSet(cardSetId: string) {
+  return cardSets.value?.find((cardSet) => cardSet.id === cardSetId)
+}
 
 /** Die Rundung jeder Kartenecke eines Sets in mm. */
 export function cardCornerRadiiOf(cardSetId: string) {
-  return cardCornerRadii.value[cardSetId] ?? uniformCornerRadii(cardFormat.value.cornerRadius)
+  return findCardSet(cardSetId)?.data.cornerRadii ?? uniformCornerRadii(cardFormat.value.cornerRadius)
 }
 
+/** Zeigt die Ecken sofort auf allen Karten des Sets und speichert sie im Backend. */
 export function changeCardCornerRadii(cardSetId: string, radii: CornerRadii) {
-  cardCornerRadii.value = { ...cardCornerRadii.value, [cardSetId]: radii }
+  const cardSet = findCardSet(cardSetId)
+  if (cardSet) changeCardSet(cardSet, { cornerRadii: radii })
 }
 
 // How large a card is drawn in each view. 1 means real size on screen; showing
