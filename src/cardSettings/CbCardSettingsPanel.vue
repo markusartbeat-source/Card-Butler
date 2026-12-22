@@ -5,16 +5,6 @@
         <!-- The key rebuilds the whole block whenever another set of groups is
              shown, so the groups rise in again instead of only once. -->
         <div v-if="isVisible" :key="activeTab" class="mt-6">
-          <!-- TEMPORÄR (Plan Backend-Update, entfällt im Aufräumschritt): ETag
-               der offenen Karte, ein Klick lädt es neu. -->
-          <CbButton
-            variant="ghost"
-            size="small"
-            class="mb-6 break-all"
-            @click="loadTemporaryCardETag"
-          >
-            {{ temporaryCardETag }}
-          </CbButton>
           <div class="animate-cb-rise flex flex-col gap-3" :style="riseDelay(0)">
             <div class="flex items-center gap-1.5">
               <CbSettingsHeading>{{ dictionary.cardEditor.printGroup }}</CbSettingsHeading>
@@ -127,8 +117,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { postOffice } from '../api/postOffice/postOffice'
+import { computed, ref } from 'vue'
 import CbButton from '../components/atoms/CbButton.vue'
 import CbColorPicker from '../components/atoms/CbColorPicker.vue'
 import CbDivider from '../components/atoms/CbDivider.vue'
@@ -158,17 +147,9 @@ import { changePrintCount } from '../printCount/changePrintCount'
 // would already be over by the time anyone can see it.
 // card ist die offene Karte, cardSet ihr Set – seine Elemente sind die Ebenen,
 // die Liste stellt sie beim Sortieren um.
-const props = defineProps<{ isVisible: boolean; card: Card; cardSet: CardSet }>()
+defineProps<{ isVisible: boolean; card: Card; cardSet: CardSet }>()
 
 const activeTab = ref('settings')
-
-// TEMPORÄR (Plan Backend-Update, entfällt im Aufräumschritt): ETag der offenen
-// Karte zum Prüfen der Poststelle.
-const temporaryCardETag = ref('')
-async function loadTemporaryCardETag() {
-  temporaryCardETag.value = await postOffice.cards.loadCardETag(props.card.id).catch(() => '')
-}
-watch(() => props.card.id, loadTemporaryCardETag, { immediate: true })
 
 // Every group waits a moment longer than the one above it, so the panel builds
 // itself up from top to bottom instead of appearing at once.
