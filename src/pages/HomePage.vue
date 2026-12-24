@@ -38,6 +38,8 @@
           v-for="project in sortedProjects"
           :key="project.id"
           :project="project"
+          :overview="projectOverviews[project.id]"
+          @load-overview="loadProjectOverview(project)"
           @rename="projectToRename = project"
           @delete="deleteProjectWithUndo(project)"
         />
@@ -70,6 +72,7 @@ import CbNameDialog from '../components/organisms/CbNameDialog.vue'
 import { useHeader } from '../components/organisms/headerState'
 import { useCurrentUser } from '../composables/useCurrentUser'
 import { deleteProjectWithUndo } from '../project/deleteProject'
+import { loadProjectOverview, projectOverviews } from '../project/projectOverviews'
 import { createProject, loadProjects } from '../project/projects'
 import { renameProject } from '../project/renameProject'
 import { projectOrder, sortedProjects, type ProjectOrder } from '../project/sortedProjects'

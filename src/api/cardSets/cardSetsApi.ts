@@ -54,10 +54,12 @@ export type FullCardSet = {
   images: ImageResource[]
 }
 
-/** Lädt alle Kartensets eines Projekts – in keiner festen Reihenfolge. */
-function loadCardSets(projectId: string) {
+/** Lädt alle Kartensets eines Projekts – in keiner festen Reihenfolge. Mit
+ *  `silent` zeigen Fehler keinen Toast. */
+function loadCardSets(projectId: string, options?: { silent: boolean }) {
   return postOffice.request<CardCollectionResource[]>(
     `/api/projects/${encodeURIComponent(projectId)}/card-collections`,
+    options,
   )
 }
 
@@ -70,10 +72,11 @@ function createCardSet(projectId: string, input: CardCollectionInput) {
 }
 
 /** Lädt ein Kartenset samt Karten (nach position sortiert) und Elementen (in
- *  keiner festen Reihenfolge). */
-function loadFullCardSet(cardSetId: string) {
+ *  keiner festen Reihenfolge). `silent` wie bei loadCardSets. */
+function loadFullCardSet(cardSetId: string, options?: { silent: boolean }) {
   return postOffice.request<FullCardSet>(
     `/api/card-collections/${encodeURIComponent(cardSetId)}/snapshot`,
+    options,
   )
 }
 

@@ -60,6 +60,8 @@ export const dictionaryGerman = {
     startEmpty: 'Leer starten',
     // time ist z.B. „vor 5 Minuten“ oder „gestern“ (relativeTime.ts).
     lastEdited: (time: string) => `Zuletzt bearbeitet: ${time}`,
+    cardSetCount: (count: number) => (count === 1 ? '1 Set' : `${count} Sets`),
+    cardCount: (count: number) => (count === 1 ? '1 Karte' : `${count} Karten`),
     newProject: 'Neues Projekt',
     // Das Drei-Punkte-Menü einer Kachel. Mit Namen, damit Screenreader die
     // Knöpfe unterscheiden.

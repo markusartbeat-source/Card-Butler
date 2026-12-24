@@ -46,6 +46,8 @@ export const dictionaryEnglish: typeof dictionaryGerman = {
     createCards: 'Create new cards',
     startEmpty: 'Start from scratch',
     lastEdited: (time: string) => `Last edited: ${time}`,
+    cardSetCount: (count: number) => (count === 1 ? '1 set' : `${count} sets`),
+    cardCount: (count: number) => (count === 1 ? '1 card' : `${count} cards`),
     newProject: 'New project',
     projectMenuLabel: (name: string) => `Options for “${name}”`,
     deleteProject: 'Delete project',

@@ -46,6 +46,8 @@ export const dictionarySpanish: typeof dictionaryGerman = {
     createCards: 'Crear cartas nuevas',
     startEmpty: 'Empezar desde cero',
     lastEdited: (time: string) => `Última edición: ${time}`,
+    cardSetCount: (count: number) => (count === 1 ? '1 conjunto' : `${count} conjuntos`),
+    cardCount: (count: number) => (count === 1 ? '1 carta' : `${count} cartas`),
     newProject: 'Nuevo proyecto',
     projectMenuLabel: (name: string) => `Opciones de «${name}»`,
     deleteProject: 'Eliminar proyecto',

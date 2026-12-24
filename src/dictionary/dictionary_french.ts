@@ -47,6 +47,9 @@ export const dictionaryFrench: typeof dictionaryGerman = {
     createCards: 'Créer de nouvelles cartes',
     startEmpty: 'Partir de zéro',
     lastEdited: (time: string) => `Dernière modification : ${time}`,
+    // Im Französischen steht auch die Null in der Einzahl.
+    cardSetCount: (count: number) => (count <= 1 ? `${count} jeu` : `${count} jeux`),
+    cardCount: (count: number) => (count <= 1 ? `${count} carte` : `${count} cartes`),
     newProject: 'Nouveau projet',
     projectMenuLabel: (name: string) => `Options de « ${name} »`,
     deleteProject: 'Supprimer le projet',

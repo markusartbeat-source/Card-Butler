@@ -17,6 +17,9 @@ export type PostOfficeRequestOptions = {
   /** Status, mit denen der Aufrufer rechnet: Geworfen wird trotzdem, aber
    *  ohne Toast und Konsole (z.B. 401 bei /api/me = niemand angemeldet). */
   expectedStatuses?: number[]
+  /** Kein Fehler zeigt einen Toast, z.B. bei vielen Aufrufen im Hintergrund. In
+   *  der Konsole steht er trotzdem. */
+  silent?: boolean
   /** Antwort als JSON, als Datei (`Blob`, z.B. ein Bild) oder nur ihr ETag. */
   responseType?: 'json' | 'blob' | 'eTag'
 }
@@ -31,7 +34,15 @@ let csrfToken: CsrfToken | null = null
  *  und liefert die Antwort als JSON oder Datei. Wirft bei Fehlern nur `ApiError`. */
 async function request<ResponseBody>(
   path: string,
-  { method = 'GET', body, version, eTag, expectedStatuses = [], responseType = 'json' }: PostOfficeRequestOptions = {},
+  {
+    method = 'GET',
+    body,
+    version,
+    eTag,
+    expectedStatuses = [],
+    silent = false,
+    responseType = 'json',
+  }: PostOfficeRequestOptions = {},
 ): Promise<ResponseBody> {
   // Kennzeichnet den Aufruf, damit er sich in Protokollen wiederfinden lässt.
   const requestId = crypto.randomUUID()
@@ -57,7 +68,7 @@ async function request<ResponseBody>(
     const error = new ApiError({ status, detail, method, path, requestId })
     if (!expectedStatuses.includes(status)) {
       console.error(error)
-      showErrorToast(error)
+      if (!silent) showErrorToast(error)
     }
     return error
   }
