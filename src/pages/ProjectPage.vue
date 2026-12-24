@@ -212,6 +212,7 @@ import CbCardEditor from '../components/organisms/CbCardEditor.vue'
 import CbExportDialog from '../export/CbExportDialog.vue'
 import CbCardSetHeading from '../cardSets/CbCardSetHeading.vue'
 import CbCardSetsPanel from '../cardSets/CbCardSetsPanel.vue'
+import { cardFlight } from '../cardFlight/cardFlight'
 import { cardSetIdToShow, cardSets, type CardSet, type CardSide } from '../cardSets/cardSets'
 import { createCard } from '../cardSets/createCard'
 import { flashCardSetsPanel } from '../cardSets/panelVisibility'
@@ -335,6 +336,18 @@ watch(
 // entrance animation all over again. So each element wears the animation only
 // until it has played once.
 const risenCardIds = ref(new Set<string>())
+
+// Kommen Karten von der Startseite angeflogen, blendet App.vue die Seite im Ganzen
+// ein. Die Karten liegen dann von Anfang an fest an ihrem Platz.
+watch(
+  () => cardSets.value !== null,
+  (isLoaded) => {
+    if (!isLoaded || !cardFlight.value) return
+    loadedCardSets.value.forEach((cardSet) => risenCardIds.value.add(addCardId(cardSet)))
+    allCards.value.forEach((card) => risenCardIds.value.add(card.id))
+  },
+  { immediate: true },
+)
 
 function markRisen(id: string, event: AnimationEvent) {
   if (event.animationName === 'cb-rise') risenCardIds.value.add(id)

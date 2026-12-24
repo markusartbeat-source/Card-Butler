@@ -7,7 +7,7 @@
          zeigt. Während des Kartenflugs ist beides ausgeblendet. -->
     <div
       class="relative z-10 flex flex-1 flex-col overflow-hidden transition-opacity duration-500"
-      :class="{ 'opacity-0': cardFlight }"
+      :class="{ 'opacity-0': isAppHidden, 'during-card-flight': cardFlight }"
     >
       <CbHeader
         :logo="headerSettings.logo"
@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { cardFlight } from './cardFlight/cardFlight'
+import { cardFlight, isAppHidden } from './cardFlight/cardFlight'
 import CbCardFlight from './cardFlight/CbCardFlight.vue'
 import CbHeader from './components/organisms/CbHeader.vue'
 import CbHeaderDialog from './components/organisms/CbHeaderDialog.vue'
@@ -90,5 +90,21 @@ import CbDropBar from './dragAndDrop/CbDropBar.vue'
 .page-leave-to {
   opacity: 0;
   transform: translateY(-2rem);
+}
+
+/* Beim Kartenflug steht die neue Seite still, sonst flögen die Karten an falsche
+   Plätze. Die alte bleibt stehen, bis die App ausgeblendet ist, die neue zeigt
+   sich so lange nicht. */
+.during-card-flight .page-enter-from,
+.during-card-flight .page-leave-to {
+  transform: none;
+}
+
+.during-card-flight .page-leave-to {
+  opacity: 1;
+}
+
+.during-card-flight .page-enter-active {
+  opacity: 0;
 }
 </style>

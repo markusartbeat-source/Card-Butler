@@ -1,7 +1,12 @@
 <template>
   <!-- Liegt über Header und Seite und fängt Klicks ab, solange beide ausgeblendet
        sind. -->
-  <div ref="layer" class="fixed inset-0 isolate z-20 overflow-hidden" aria-hidden="true">
+  <div
+    ref="layer"
+    class="fixed inset-0 isolate z-20 overflow-hidden"
+    :class="{ 'pointer-events-none': !isAppHidden }"
+    aria-hidden="true"
+  >
     <div
       v-for="(card, index) in flight.cardSet.cards"
       :key="card.id"
@@ -32,7 +37,8 @@ import { millimetersToPixels } from '../card/millimeters'
 import { cardSets } from '../cardSets/cardSets'
 import CbPreviewCard from '../components/molecules/CbPreviewCard.vue'
 import { currentProject } from '../project/currentProject'
-import { endCardFlight, fanPaths, type CardFlight } from './cardFlight'
+import { cardFlight, endCardFlight, fanPaths, isAppHidden, type CardFlight } from './cardFlight'
+import { flyToPlace } from './flyToPlace'
 
 const props = defineProps<{ flight: CardFlight }>()
 
@@ -40,6 +46,8 @@ const layer = useTemplateRef<HTMLElement>('layer')
 const cardBoxes = useTemplateRef<HTMLElement[]>('cardBoxes')
 
 const frontScale = 1.2
+// So lange blendet App.vue Header und Seite ein (duration-500).
+const appFadeInMilliseconds = 500
 const areCardsInFront = ref(false)
 
 // Die Karten rücken nach vorn: Der Fächer wächst um seine vordere Karte, die
@@ -81,13 +89,33 @@ onMounted(() => {
   reveal.onfinish = () => (areCardsInFront.value = true)
 })
 
-// Ist das Projekt geladen, blendet die Ebene aus und die Projektseite ein.
 const isProjectLoaded = computed(
   () => currentProject.value?.id === props.flight.projectId && cardSets.value !== null,
 )
-watch([areCardsInFront, isProjectLoaded], () => {
-  if (areCardsInFront.value && isProjectLoaded.value) endCardFlight()
-})
+// „post“: Dann stehen die Karten schon auf der Projektseite.
+watch(
+  [areCardsInFront, isProjectLoaded],
+  () => {
+    if (areCardsInFront.value && isProjectLoaded.value) landCards()
+  },
+  { flush: 'post' },
+)
+
+// Die Karten fliegen an ihre Plätze, danach blendet der Rest ein. Bis der ganz da
+// ist, bleiben sie auf den echten Karten liegen – so ist kein Wechsel zu sehen.
+async function landCards() {
+  const { cardSet, startPoses } = props.flight
+  await Promise.all(
+    cardBoxes.value!.map((box, index) =>
+      flyToPlace(box, cardSet.cards[index].id, index, startPoses[index], frontScale),
+    ),
+  )
+  if (cardFlight.value !== props.flight) return
+  isAppHidden.value = false
+  setTimeout(() => {
+    if (cardFlight.value === props.flight) endCardFlight()
+  }, appFadeInMilliseconds)
+}
 
 // Klappt das Laden nicht oder geht jemand zurück, ist die Adresse eine andere.
 const route = useRoute()
