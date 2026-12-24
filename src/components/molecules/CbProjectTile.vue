@@ -10,9 +10,17 @@
   >
     <!-- Leer, solange die Karten laden. Danach mindestens eine Rückseite, auch wenn
          das Laden nicht geklappt hat. -->
-    <div class="from-banner-end to-surface relative aspect-9/4 overflow-hidden bg-linear-to-b">
-      <div v-if="overview !== undefined" class="animate-cb-rise absolute inset-0">
-        <CbCardFan :card-set="overview?.previewCardSet ?? null" />
+    <div
+      ref="preview"
+      class="from-banner-end to-surface relative aspect-9/4 overflow-hidden bg-linear-to-b"
+    >
+      <!-- Beim Öffnen übernimmt die Ebene über der App die Karten. -->
+      <div
+        v-if="overview !== undefined"
+        class="animate-cb-rise absolute inset-0"
+        :class="{ invisible: cardFlight?.projectId === project.id }"
+      >
+        <CbCardFan ref="cardFan" :card-set="overview?.previewCardSet ?? null" />
       </div>
     </div>
     <div
@@ -26,6 +34,7 @@
           <router-link
             :to="`/project/${project.id}`"
             class="block truncate outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-foreground"
+            @click="flyCards"
           >
             {{ project.name }}
           </router-link>
@@ -67,6 +76,7 @@
 <script setup lang="ts">
 import { computed, useTemplateRef, watch } from 'vue'
 import type { Project } from '../../api/projects/projectsApi'
+import { cardFlight, startCardFlight } from '../../cardFlight/cardFlight'
 import { useIsVisible } from '../../composables/useIsVisible'
 import { relativeTime } from '../../dictionary/relativeTime'
 import type { ProjectOverview } from '../../project/projectOverviews'
@@ -92,6 +102,23 @@ const isVisible = useIsVisible(useTemplateRef<HTMLElement>('tile'))
 watch([isVisible, () => props.project.revision], () => {
   if (isVisible.value) emit('loadOverview')
 })
+
+const preview = useTemplateRef<HTMLElement>('preview')
+const cardFan = useTemplateRef('cardFan')
+
+// Der Link öffnet das Projekt selbst und meldet das mit defaultPrevented. Bei
+// Strg-Klick usw. nicht: Dann öffnet der Browser einen neuen Tab, hier bleibt alles.
+function flyCards(event: MouseEvent) {
+  const cardSet = props.overview?.previewCardSet
+  if (!event.defaultPrevented || !cardSet || !cardFan.value || !preview.value) return
+  startCardFlight({
+    projectId: props.project.id,
+    cardSet,
+    zoom: cardFan.value.zoom,
+    startPoses: cardFan.value.measurePoses(),
+    previewBottom: preview.value.getBoundingClientRect().bottom,
+  })
+}
 
 const menuItems = computed<DropdownItem[]>(() => [
   { value: 'rename', label: dictionary.home.renameProject, icon: 'edit' },

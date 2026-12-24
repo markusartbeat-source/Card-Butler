@@ -4,8 +4,11 @@
   <div class="bg-background relative flex h-screen overflow-hidden">
     <!-- Der Header liegt über der Seite, die verschwommen dahinter weiterläuft.
          Ein Seitenwechsel bewegt nur die Seite. Jede Seite sagt, was der Header
-         zeigt. -->
-    <div class="relative z-10 flex flex-1 flex-col overflow-hidden">
+         zeigt. Während des Kartenflugs ist beides ausgeblendet. -->
+    <div
+      class="relative z-10 flex flex-1 flex-col overflow-hidden transition-opacity duration-500"
+      :class="{ 'opacity-0': cardFlight }"
+    >
       <CbHeader
         :logo="headerSettings.logo"
         :menus="headerSettings.menus"
@@ -36,6 +39,10 @@
         </router-view>
       </main>
     </div>
+    <!-- Die Karten einer Projektkachel, während sich das Projekt öffnet. -->
+    <Transition leave-active-class="transition-opacity duration-500" leave-to-class="opacity-0">
+      <CbCardFlight v-if="cardFlight" :flight="cardFlight" />
+    </Transition>
     <!-- Stands here and not on the page, because the page area moves during a
          page change and a fixed bar inside it would move with it. -->
     <CbDropBar />
@@ -46,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+import { cardFlight } from './cardFlight/cardFlight'
+import CbCardFlight from './cardFlight/CbCardFlight.vue'
 import CbHeader from './components/organisms/CbHeader.vue'
 import CbHeaderDialog from './components/organisms/CbHeaderDialog.vue'
 import { headerSettings } from './components/organisms/headerState'

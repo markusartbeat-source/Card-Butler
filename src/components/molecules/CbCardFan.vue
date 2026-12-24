@@ -2,7 +2,7 @@
   <!-- Nur Deko: Die erste Karte steht gerade und vorn, die zweite und dritte
        schauen links und rechts gekippt dahinter hervor. Füllt seinen Rahmen, der
        die Höhe vorgibt und unten abschneidet. isolate hält die z-Reihenfolge der
-       Karten im Fächer. Die Karten schweben, jede etwas anders. -->
+       Karten im Fächer. -->
   <div
     ref="fan"
     class="pointer-events-none isolate grid size-full translate-y-1/20 grid-cols-1 grid-rows-1 place-items-center"
@@ -10,46 +10,44 @@
   >
     <template v-if="cardSet">
       <!-- Erst zeichnen, wenn die Größe gemessen ist. -->
-      <div
+      <CbPreviewCard
         v-for="(card, index) in zoom ? cardSet.cards : []"
         :key="card.id"
-        class="floating-card relative col-start-1 row-start-1"
+        :card="card"
+        :card-set="cardSet"
+        :zoom="zoom"
+        :path="fanPaths[index]"
+        class="col-start-1 row-start-1"
         :class="placeClasses[index]"
-        :style="{
-          borderRadius: cornerRadiiStyle(cardSet.data.cornerRadii, zoom),
-          animationDelay: floatDelays[index],
-        }"
-      >
-        <CbCard
-          :id="card.id"
-          :elements="cardSet.elements"
-          :card-set="cardSet"
-          :values="card.values"
-          :zoom="zoom"
-        />
-        <div class="edge border-tile-edge absolute inset-0 border" />
-      </div>
+        :style="{ animationDelay: floatDelays[index] }"
+      />
     </template>
-    <div v-else class="floating-card aspect-5/7 h-5/6" :style="{ animationDelay: floatDelays[0] }">
+    <CbFloating
+      v-else
+      path="front"
+      class="aspect-5/7 h-5/6"
+      :style="{ animationDelay: floatDelays[0] }"
+    >
       <CbDecorativeCardBack color="blue" class="shadow-lg" />
-    </div>
+    </CbFloating>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
-import { cornerRadiiStyle } from '../../card/cornerRadii'
 import { millimetersToPixels } from '../../card/millimeters'
+import { fanPaths, type CardPose } from '../../cardFlight/cardFlight'
 import type { CardSet } from '../../cardSets/cardSets'
-import CbCard from '../atoms/CbCard.vue'
 import CbDecorativeCardBack from '../atoms/CbDecorativeCardBack.vue'
+import CbFloating from '../atoms/CbFloating.vue'
+import CbPreviewCard from './CbPreviewCard.vue'
 
 const props = defineProps<{
   /** Ein Set mit höchstens drei Karten. Ohne Set zeigt sich eine Rückseite. */
   cardSet: CardSet | null
 }>()
 
-const placeClasses = ['front z-10', 'left brightness-70', 'right brightness-70']
+const placeClasses = ['z-10', 'left brightness-70', 'right brightness-70']
 
 // Jede Karte beginnt irgendwo auf ihrem Weg, sonst schwebten alle Kacheln im
 // Gleichtakt.
@@ -74,6 +72,24 @@ const zoom = computed(() => {
     (fanSize.value.width * 0.27) / millimetersToPixels(width),
   )
 })
+
+// Wie die Karten gerade daliegen, mitten im Schweben. Die Mitte ihres Rahmens
+// ist auch gedreht die Mitte der Karte.
+function measurePoses(): CardPose[] {
+  return [...(fan.value?.children ?? [])].map((element) => {
+    const rect = element.getBoundingClientRect()
+    const { rotate, transform } = getComputedStyle(element)
+    const floating = new DOMMatrix(transform)
+    const floatingTilt = (Math.atan2(floating.b, floating.a) * 180) / Math.PI
+    return {
+      centerX: rect.left + rect.width / 2,
+      centerY: rect.top + rect.height / 2,
+      rotation: (parseFloat(rotate) || 0) + floatingTilt,
+    }
+  })
+}
+
+defineExpose({ zoom, measurePoses })
 </script>
 
 <style scoped>
@@ -81,54 +97,10 @@ const zoom = computed(() => {
 .left {
   translate: -91% 13%;
   rotate: -11deg;
-  --float-x: -4%;
-  --float-y: -6%;
-  --float-tilt: -3.5deg;
-  --float-duration: 5.6s;
 }
 
 .right {
   translate: 91% 14%;
   rotate: 11deg;
-  --float-x: 4.5%;
-  --float-y: -7%;
-  --float-tilt: 3deg;
-  --float-duration: 5s;
-}
-
-/* Die Werte der vorderen Karte stehen hier als Rückfall, die äußeren haben oben
-   eigene. Abschalten lässt sich das Schweben in den Einstellungen
-   (animation/reducedMotion.ts). */
-.floating-card {
-  animation: float var(--float-duration, 4.5s) ease-in-out infinite;
-}
-
-/* transform kommt zu translate und rotate dazu, der Platz im Fächer bleibt. */
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  35% {
-    transform: translate(var(--float-x, 2%), var(--float-y, -7%)) rotate(var(--float-tilt, 2deg));
-  }
-  70% {
-    transform: translate(calc(var(--float-x, 2%) * -1), calc(var(--float-y, -7%) * 0.4))
-      rotate(calc(var(--float-tilt, 2deg) * -0.7));
-  }
-}
-
-.left,
-.right {
-  box-shadow: 0 6px 14px var(--color-preview-card-shadow);
-}
-
-.front {
-  box-shadow: 0 10px 20px var(--color-preview-card-shadow);
-}
-
-/* Der feine Rand liegt über der Karte und folgt ihren Ecken. */
-.edge {
-  border-radius: inherit;
 }
 </style>
