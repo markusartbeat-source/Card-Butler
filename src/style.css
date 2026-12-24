@@ -120,11 +120,11 @@ body {
     background-size: 300% 100%;
     animation: cb-shine 900ms ease-in-out;
     @apply pointer-events-none absolute inset-0;
+  }
 
-    @variant motion-reduce {
-      background-image: none;
-      background-color: var(--color-gold-lighter);
-    }
+  [data-reduced-motion] .cb-shine::after {
+    background-image: none;
+    background-color: var(--color-gold-lighter);
   }
 
   .cb-card {
@@ -450,6 +450,20 @@ body {
     background-position: 0 0;
     opacity: 0;
   }
+}
+
+/* Animationen sind aus (animation/reducedMotion.ts): Alles springt sofort ans
+   Ziel, Endloses steht still. Nicht ganz 0, denn auf das Ende mancher
+   Animationen wartet der Code. Das Aufleuchten von cb-shine bewegt sich dann
+   nicht und bleibt. */
+[data-reduced-motion] *,
+[data-reduced-motion] *::before,
+[data-reduced-motion] *:not(.cb-shine)::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
 }
 
 /* Elements appear out of nothing and settle into place from slightly below.

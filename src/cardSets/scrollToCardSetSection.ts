@@ -1,3 +1,5 @@
+import { isMotionReduced } from '../animation/reducedMotion'
+
 // The id every section of the project page carries, so it can be scrolled to.
 export function cardSetElementId(cardSetId: string) {
   return `card-set-${cardSetId}`
@@ -22,6 +24,10 @@ export function scrollToCardSetSection(cardSetId: string) {
     startTop + section.getBoundingClientRect().top - pageArea.getBoundingClientRect().top - headerHeight
   const furthestTop = pageArea.scrollHeight - pageArea.clientHeight
   const distance = Math.min(sectionTop, furthestTop) - startTop
+  if (isMotionReduced.value) {
+    pageArea.scrollTop = startTop + distance
+    return
+  }
   const startTime = performance.now()
 
   function step(now: number) {

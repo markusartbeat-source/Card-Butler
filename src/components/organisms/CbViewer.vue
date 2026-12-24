@@ -49,6 +49,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
+import { animationDuration } from '../../animation/reducedMotion'
 import CbCardOrnament from '../atoms/CbCardOrnament.vue'
 import CbDimLayer from '../atoms/CbDimLayer.vue'
 import CbFocusTrap from '../atoms/CbFocusTrap.vue'
@@ -67,7 +68,7 @@ const emit = defineEmits<{ close: [] }>()
 // gemerkt, solange er noch auf ihr steht – nach dem Schließen kehrt er zurück.
 const focusedBeforeOpening = document.activeElement instanceof HTMLElement ? document.activeElement : null
 
-const flightDurationInMilliseconds = 350
+const flightDurationInMilliseconds = animationDuration(350)
 
 // The ring is drawn for the editor's card (381 × 532 px, a diagonal of about
 // 650 px). Content with the same diagonal fills the ring the same way, so

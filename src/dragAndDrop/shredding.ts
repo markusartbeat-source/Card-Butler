@@ -1,6 +1,7 @@
 // Etwas Gezogenes (Karte, Bild, Ordner), über einem Feld der Drop-Leiste losgelassen:
 // Das Feld zieht es ein, bis nichts mehr übrig ist, und spuckt Schnipsel aus.
 import confetti from 'canvas-confetti'
+import { isMotionReduced } from '../animation/reducedMotion'
 import { flyDraggedCopy } from './draggedCopyFlight'
 
 const flightDurationInMilliseconds = 200
@@ -63,5 +64,5 @@ export async function playShredding(element: HTMLElement | null) {
   if (!into) return
 
   if (element) await flyDraggedCopy(element, into, flightDurationInMilliseconds)
-  rainSnippets(into)
+  if (!isMotionReduced.value) rainSnippets(into)
 }

@@ -129,6 +129,7 @@ import CbCardOrnament from '../atoms/CbCardOrnament.vue'
 import CbDimLayer from '../atoms/CbDimLayer.vue'
 import CbToolbar from '../molecules/CbToolbar.vue'
 import { cardToolbarElements, cardTools, type CardTool } from '../molecules/cardToolbarElements'
+import { animationDuration } from '../../animation/reducedMotion'
 import CbCardSettingsPanel from '../../cardSettings/CbCardSettingsPanel.vue'
 import CbElementTransform from '../../elementTransform/CbElementTransform.vue'
 import { cardCornerRadiiOf, editorZoom } from '../../card/cardFormat'
@@ -172,7 +173,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ close: [] }>()
 
-const flightDurationInMilliseconds = 350
+const flightDurationInMilliseconds = animationDuration(350)
 
 // Der Anschnitt ist beim Abflug verdeckt und geht im Gleichschritt mit dem Flug
 // auf und zu – gleich lang, gleich gebremst.

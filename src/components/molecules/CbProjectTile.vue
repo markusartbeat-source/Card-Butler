@@ -10,7 +10,7 @@
   >
     <!-- Leer, solange die Karten laden. Danach mindestens eine Rückseite, auch wenn
          das Laden nicht geklappt hat. -->
-    <div class="preview relative aspect-9/4 overflow-hidden">
+    <div class="from-banner-end to-surface relative aspect-9/4 overflow-hidden bg-linear-to-b">
       <div v-if="overview !== undefined" class="animate-cb-rise absolute inset-0">
         <CbCardFan :card-set="overview?.previewCardSet ?? null" />
       </div>
@@ -57,7 +57,7 @@
         <!-- Platzhalter, solange die Zahlen laden. -->
         <div
           v-else-if="overview === undefined"
-          class="bg-highlight/7 h-7 w-24 rounded-full motion-safe:animate-pulse"
+          class="bg-highlight/7 h-7 w-24 animate-pulse rounded-full"
         />
       </div>
     </div>
@@ -104,12 +104,3 @@ function runMenuAction(value: string) {
   if (value === 'delete') emit('delete')
 }
 </script>
-
-<style scoped>
-/* Goldener Schein hinter den Karten, darunter ein Verlauf in die Kachelfläche. */
-.preview {
-  background:
-    radial-gradient(ellipse 49% 64% at 50% 56%, var(--color-preview-glow), transparent),
-    linear-gradient(var(--color-banner-end), var(--color-surface));
-}
-</style>

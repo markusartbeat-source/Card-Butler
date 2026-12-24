@@ -1,4 +1,5 @@
 import type { Directive } from 'vue'
+import { isMotionReduced } from '../animation/reducedMotion'
 
 // v-ripple: a soft circle grows out of the click position. It lives in a
 // directive so any element can use it, not only CbInteractive.
@@ -16,6 +17,7 @@ export const ripple: Directive<HTMLElement, boolean | undefined> = {
 /** Lässt den Kreis an einer Stelle des Bildschirms aus dem Element wachsen –
  *  auch ohne Klick, z.B. wenn etwas in einem Ordner landet. */
 export function playRipple(element: HTMLElement, clientX: number, clientY: number) {
+  if (isMotionReduced.value) return
   const rect = element.getBoundingClientRect()
   const size = Math.max(rect.width, rect.height) * 2
 

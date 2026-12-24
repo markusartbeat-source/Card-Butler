@@ -1,5 +1,6 @@
 // The small confetti cloud that greets a finished export.
 import confetti from 'canvas-confetti'
+import { isMotionReduced } from '../animation/reducedMotion'
 
 // Where the cloud starts, measured on the confetti surface: it is 384 × 288 px
 // (h-72 w-96) in the bottom right corner, and the toast standing in it is
@@ -26,6 +27,7 @@ function particleColors() {
 // spread across the whole screen. The surface is cleared away again as soon as
 // the last snippet has fallen.
 export function popConfettiOverToast() {
+  if (isMotionReduced.value) return
   const confettiStage = document.createElement('canvas')
   confettiStage.className = 'cb-confetti-stage'
   document.body.append(confettiStage)

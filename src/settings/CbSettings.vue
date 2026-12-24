@@ -34,7 +34,9 @@
           :class="notStoredClass"
         />
       </div>
+    </CbSettingsGroup>
 
+    <CbSettingsGroup :title="dictionary.settings.accessibilityGroup" same-row-height>
       <div class="cb-regular-text animate-cb-rise flex items-center p-6" :style="riseDelay(3)">
         {{ dictionary.settings.highContrast }}
         <div class="grow"></div>
@@ -44,10 +46,20 @@
           :class="notStoredClass"
         />
       </div>
+
+      <div class="cb-regular-text animate-cb-rise flex items-center p-6" :style="riseDelay(4)">
+        {{ dictionary.settings.reducedMotion }}
+        <div class="grow"></div>
+        <CbSwitch
+          v-model="isMotionReduced"
+          :label="dictionary.settings.reducedMotion"
+          :class="notStoredClass"
+        />
+      </div>
     </CbSettingsGroup>
 
     <CbSettingsGroup :title="dictionary.settings.subscriptionGroup" same-row-height>
-      <div class="cb-regular-text animate-cb-rise flex items-center p-6" :style="riseDelay(4)">
+      <div class="cb-regular-text animate-cb-rise flex items-center p-6" :style="riseDelay(5)">
         {{ subscription.planName }}, {{ subscription.pricePerMonth }}€
         {{ dictionary.settings.perMonth }}
         <div class="grow"></div>
@@ -58,7 +70,7 @@
         </CbButton>
       </div>
 
-      <div class="animate-cb-rise flex items-center p-6" :style="riseDelay(5)">
+      <div class="animate-cb-rise flex items-center p-6" :style="riseDelay(6)">
         <div>
           <p class="cb-regular-text">{{ dictionary.settings.storage }}</p>
           <p class="cb-small-text-muted">
@@ -70,7 +82,7 @@
         <CbProgress :value="subscription.storageUsedMb" :max="subscription.storageTotalMb" class="w-52" />
       </div>
 
-      <div class="animate-cb-rise flex items-center p-6" :style="riseDelay(6)">
+      <div class="animate-cb-rise flex items-center p-6" :style="riseDelay(7)">
         <div>
           <p class="cb-regular-text">{{ dictionary.settings.freeProjects }}</p>
           <p class="cb-small-text-muted">
@@ -84,7 +96,7 @@
 
       <div
         class="cb-regular-text animate-cb-rise flex items-center px-6 py-3"
-        :style="riseDelay(7)"
+        :style="riseDelay(8)"
       >
         {{ dictionary.settings.dataLocation }}
         <div class="grow"></div>
@@ -107,6 +119,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { isMotionReduced } from '../animation/reducedMotion'
 import CbAvatar from '../components/atoms/CbAvatar.vue'
 import CbButton from '../components/atoms/CbButton.vue'
 import CbIcon from '../components/atoms/CbIcon.vue'
@@ -148,9 +161,10 @@ const language = computed<string>({
   set: (value) => setLanguage(value as LanguageCode),
 })
 
-// Wie das Gerät, hell oder dunkel, dazu der Schalter für hohen Kontrast (folgt
-// ebenfalls dem Gerät, bis man ihn umlegt). Beides schaltet sofort um
-// (theme/theme.ts) und gilt vorerst nur in diesem Browser – darum rot markiert.
+// Wie das Gerät, hell oder dunkel. Auch die Schalter für hohen Kontrast und
+// Animationen folgen dem Gerät, bis man sie umlegt. Alles schaltet sofort um
+// (theme/theme.ts, animation/reducedMotion.ts) und gilt vorerst nur in diesem
+// Browser – darum rot markiert.
 const themes = computed<{ value: ThemeChoice; label: string; icon: IconName }[]>(() => [
   { value: 'device', label: dictionary.settings.themeDevice, icon: 'brightness_auto' },
   { value: 'dark', label: dictionary.settings.themeDark, icon: 'dark_mode' },

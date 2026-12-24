@@ -20,6 +20,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, useTemplateRef } from 'vue'
+import { animationDuration } from '../animation/reducedMotion'
 
 const props = defineProps<{ startRect: DOMRect }>()
 const emit = defineEmits<{ arrived: [] }>()
@@ -28,7 +29,7 @@ const backdropElement = useTemplateRef<HTMLElement>('backdropElement')
 const boxElement = useTemplateRef<HTMLElement>('boxElement')
 
 // The same 350 ms every other dialog animation takes.
-const flightDuration = 350
+const flightDuration = animationDuration(350)
 
 // Where the toast is going to sit: the toaster keeps its default 1rem from the
 // corner of the window, the toast is w-84 wide, and the progress toast is 76 px
