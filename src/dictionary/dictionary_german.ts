@@ -53,6 +53,8 @@ export const dictionaryGerman = {
     // Die Kachel, mit der man ein neues Projekt anlegt.
     createCards: 'Neue Karten erstellen',
     startEmpty: 'Leer starten',
+    // time ist z.B. „vor 5 Minuten“ oder „gestern“ (relativeTime.ts).
+    lastEdited: (time: string) => `Zuletzt bearbeitet: ${time}`,
     newProject: 'Neues Projekt',
     renameProject: 'Projekt umbenennen',
     // Für den Stift-Button: Mit Namen, damit Screenreader die Buttons unterscheiden.

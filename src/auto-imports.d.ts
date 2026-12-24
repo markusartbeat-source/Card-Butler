@@ -16,6 +16,7 @@ declare global {
   const dictionaryPortuguese: typeof import('./dictionary/dictionary_portuguese').dictionaryPortuguese
   const dictionarySpanish: typeof import('./dictionary/dictionary_spanish').dictionarySpanish
   const installDictionary: typeof import('./dictionary/dictionary').installDictionary
+  const relativeTime: typeof import('./dictionary/relativeTime').relativeTime
   const setLanguage: typeof import('./dictionary/dictionary').setLanguage
 }
 // for type re-export
@@ -37,6 +38,7 @@ declare module 'vue' {
     readonly dictionaryGerman: UnwrapRef<typeof import('./dictionary/dictionary_german')['dictionaryGerman']>
     readonly dictionaryPortuguese: UnwrapRef<typeof import('./dictionary/dictionary_portuguese')['dictionaryPortuguese']>
     readonly dictionarySpanish: UnwrapRef<typeof import('./dictionary/dictionary_spanish')['dictionarySpanish']>
+    readonly relativeTime: UnwrapRef<typeof import('./dictionary/relativeTime')['relativeTime']>
     readonly setLanguage: UnwrapRef<typeof import('./dictionary/dictionary')['setLanguage']>
   }
 }

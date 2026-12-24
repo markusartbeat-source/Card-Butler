@@ -41,6 +41,7 @@ export const dictionaryPortuguese: typeof dictionaryGerman = {
     projectsTitle: 'Seus projetos',
     createCards: 'Criar novas cartas',
     startEmpty: 'Começar do zero',
+    lastEdited: (time: string) => `Última edição: ${time}`,
     newProject: 'Novo projeto',
     renameProject: 'Renomear projeto',
     renameProjectLabel: (name: string) => `Renomear projeto “${name}”`,

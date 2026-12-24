@@ -11,31 +11,37 @@
       class="via-gold-light/70 light:via-accent/70 h-px bg-linear-to-r from-transparent to-transparent"
     />
 
-    <div class="flex items-center gap-2 px-5 pt-4 pb-5">
-      <h3 class="cb-regular-text min-w-0 flex-1">
-        <!-- Der Fokusrahmen liegt innen, außen würde ihn die Kachel abschneiden. -->
-        <router-link
-          :to="`/project/${project.id}`"
-          class="block truncate outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-foreground"
+    <div class="flex flex-col gap-0.5 px-5 pt-4 pb-5">
+      <div class="flex items-center gap-2">
+        <h3 class="cb-regular-text min-w-0 flex-1">
+          <!-- Der Fokusrahmen liegt innen, außen würde ihn die Kachel abschneiden. -->
+          <router-link
+            :to="`/project/${project.id}`"
+            class="block truncate outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-foreground"
+          >
+            {{ project.name }}
+          </router-link>
+        </h3>
+        <CbButton
+          variant="icon"
+          size="small"
+          class="relative z-10"
+          :aria-label="dictionary.home.renameProjectLabel(project.name)"
+          @click="$emit('rename')"
         >
-          {{ project.name }}
-        </router-link>
-      </h3>
-      <CbButton
-        variant="icon"
-        size="small"
-        class="relative z-10"
-        :aria-label="dictionary.home.renameProjectLabel(project.name)"
-        @click="$emit('rename')"
-      >
-        <CbIcon name="edit" />
-      </CbButton>
+          <CbIcon name="edit" />
+        </CbButton>
+      </div>
+      <p class="cb-small-text-muted">
+        {{ dictionary.home.lastEdited(relativeTime(project.modifiedAt)) }}
+      </p>
     </div>
   </li>
 </template>
 
 <script setup lang="ts">
 import type { Project } from '../../api/projects/projectsApi'
+import { relativeTime } from '../../dictionary/relativeTime'
 import CbButton from '../atoms/CbButton.vue'
 import CbIcon from '../atoms/CbIcon.vue'
 
