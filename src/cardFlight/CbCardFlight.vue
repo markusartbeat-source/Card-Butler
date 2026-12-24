@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { animationDuration } from '../animation/reducedMotion'
 import { millimetersToPixels } from '../card/millimeters'
@@ -125,4 +125,9 @@ watch(
     if (path !== `/project/${props.flight.projectId}`) endCardFlight()
   },
 )
+
+// Ändert sich die Fenstergröße (oder dreht jemand das Handy), stimmen Start und
+// Ziel nicht mehr: Dann blenden die Karten aus und die Seite zeigt sich sofort.
+onMounted(() => window.addEventListener('resize', endCardFlight))
+onUnmounted(() => window.removeEventListener('resize', endCardFlight))
 </script>

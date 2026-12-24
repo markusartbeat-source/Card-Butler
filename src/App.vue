@@ -28,7 +28,7 @@
            hält Tastaturfokus und Sprungziele unter ihm, statt dahinter. -->
       <main class="relative grid flex-1 grid-cols-1 grid-rows-1 overflow-hidden">
         <router-view v-slot="{ Component, route }">
-          <Transition name="page">
+          <Transition name="page" @after-leave="focusPageHeading">
             <div
               :key="route.path"
               class="cb-page-area col-start-1 row-start-1 h-full scroll-pt-header overflow-y-auto pt-header"
@@ -60,6 +60,7 @@ import CbHeaderDialog from './components/organisms/CbHeaderDialog.vue'
 import { headerSettings } from './components/organisms/headerState'
 import CbToaster from './components/atoms/CbToaster.vue'
 import CbDropBar from './dragAndDrop/CbDropBar.vue'
+import { focusPageHeading } from './keyboard/focusPageHeading'
 </script>
 
 <style scoped>
