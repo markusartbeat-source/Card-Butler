@@ -6,6 +6,10 @@ import type { Project } from '../api/projects/projectsApi'
 // so blitzt vorher kein „Noch keine Projekte“ auf.
 export const projects = ref<Project[] | null>(null)
 
+/** Gerade gelöschte Projekte, solange „Rückgängig“ noch möglich ist. Die
+ *  Startseite zeigt sie nicht (siehe deleteProject.ts). */
+export const hiddenProjectIds = ref(new Set<string>())
+
 /** Lädt die Projekte neu. Fehler meldet schon die Poststelle per Toast, die
  *  Liste bleibt dann, wie sie war. */
 export async function loadProjects() {

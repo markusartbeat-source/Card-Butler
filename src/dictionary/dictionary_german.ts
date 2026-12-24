@@ -61,6 +61,11 @@ export const dictionaryGerman = {
     // time ist z.B. „vor 5 Minuten“ oder „gestern“ (relativeTime.ts).
     lastEdited: (time: string) => `Zuletzt bearbeitet: ${time}`,
     newProject: 'Neues Projekt',
+    // Das Drei-Punkte-Menü einer Kachel. Mit Namen, damit Screenreader die
+    // Knöpfe unterscheiden.
+    projectMenuLabel: (name: string) => `Optionen für „${name}“`,
+    deleteProject: 'Projekt löschen',
+    projectDeleted: 'Projekt gelöscht',
     renameProject: 'Projekt umbenennen',
     // Für den Stift-Button: Mit Namen, damit Screenreader die Buttons unterscheiden.
     renameProjectLabel: (name: string) => `Projekt „${name}“ umbenennen`,

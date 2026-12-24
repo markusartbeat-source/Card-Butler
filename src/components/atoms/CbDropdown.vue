@@ -11,45 +11,49 @@
       <slot />
     </Menu.Trigger>
 
-    <Menu.Positioner>
-      <!-- cb-collapse rolls the list open and shut. The outer box is the one
-           that gets cut off; the list inside keeps its full height, so the
-           entries never squash together. -->
-      <Menu.Content
-        class="cb-regular-text cb-collapse z-50 overflow-hidden rounded-lg bg-surface shadow-lg ring ring-surface-edge"
-      >
-        <div>
-          <!-- min-w keeps a short list from looking pinched, longer entries
-               push the list wider instead of wrapping. -->
-          <div class="flex min-w-44 flex-col p-1">
-            <template
-              v-for="(item, index) in items"
-              :key="item === 'separator' ? `separator-${index}` : item.value"
-            >
-              <!-- The same line as CbDivider; it cannot be CbDivider itself,
-                   because Ark's separator drops its slot content. The menu
-                   tells the keyboard to skip the line. -->
-              <Menu.Separator
-                v-if="item === 'separator'"
-                class="my-1 border-0 border-t border-surface-light"
-              />
-
-              <Menu.Item
-                v-else
-                as-child
-                :value="item.value"
-                :class="{
-                  'cb-regular-text-gold': item.value === activeItem,
-                  'cb-regular-text-danger': item.danger,
-                }"
+    <!-- Die Liste hängt am body wie bei CbSelect: Eine Kachel, die ihren Inhalt
+         abschneidet, schnitte sonst auch die offene Liste ab. -->
+    <Teleport to="body">
+      <Menu.Positioner>
+        <!-- cb-collapse rolls the list open and shut. The outer box is the one
+             that gets cut off; the list inside keeps its full height, so the
+             entries never squash together. -->
+        <Menu.Content
+          class="cb-regular-text cb-collapse z-50 overflow-hidden rounded-lg bg-surface shadow-lg ring ring-surface-edge"
+        >
+          <div>
+            <!-- min-w keeps a short list from looking pinched, longer entries
+                 push the list wider instead of wrapping. -->
+            <div class="flex min-w-44 flex-col p-1">
+              <template
+                v-for="(item, index) in items"
+                :key="item === 'separator' ? `separator-${index}` : item.value"
               >
-                <CbListItem :icon="item.icon">{{ item.label }}</CbListItem>
-              </Menu.Item>
-            </template>
+                <!-- The same line as CbDivider; it cannot be CbDivider itself,
+                     because Ark's separator drops its slot content. The menu
+                     tells the keyboard to skip the line. -->
+                <Menu.Separator
+                  v-if="item === 'separator'"
+                  class="my-1 border-0 border-t border-surface-light"
+                />
+
+                <Menu.Item
+                  v-else
+                  as-child
+                  :value="item.value"
+                  :class="{
+                    'cb-regular-text-gold': item.value === activeItem,
+                    'cb-regular-text-danger': item.danger,
+                  }"
+                >
+                  <CbListItem :icon="item.icon">{{ item.label }}</CbListItem>
+                </Menu.Item>
+              </template>
+            </div>
           </div>
-        </div>
-      </Menu.Content>
-    </Menu.Positioner>
+        </Menu.Content>
+      </Menu.Positioner>
+    </Teleport>
   </Menu.Root>
 </template>
 

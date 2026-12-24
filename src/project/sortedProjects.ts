@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import type { Project } from '../api/projects/projectsApi'
 import { currentLanguage } from '../dictionary/dictionary'
-import { projects } from './projects'
+import { hiddenProjectIds, projects } from './projects'
 
 export type ProjectOrder = 'lastEdited' | 'name' | 'created'
 
@@ -18,8 +18,11 @@ const comparisons: Record<ProjectOrder, (first: Project, second: Project) => num
   created: (first, second) => newerFirst(first.createdAt, second.createdAt),
 }
 
-/** Die Projekte in der gewählten Reihenfolge, null solange sie nicht geladen
- *  sind. projects selbst bleibt unverändert. */
+/** Die Projekte in der gewählten Reihenfolge, ohne gerade gelöschte. null, solange
+ *  sie nicht geladen sind. projects selbst bleibt unverändert. */
 export const sortedProjects = computed(
-  () => projects.value && [...projects.value].sort(comparisons[projectOrder.value]),
+  () =>
+    projects.value
+      ?.filter((project) => !hiddenProjectIds.value.has(project.id))
+      .sort(comparisons[projectOrder.value]) ?? null,
 )

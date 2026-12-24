@@ -1,9 +1,11 @@
 <template>
   <!-- Die ganze Kachel ist anklickbar: Die Fläche des Links (after) reicht bis an
-       ihren Rand. Der Stift liegt darüber und daneben, weil ein Button nicht in
-       einem Link liegen darf. -->
+       ihren Rand. Das Menü liegt darüber und daneben, weil ein Button nicht in
+       einem Link liegen darf. Sein Knopf zeigt sich, solange die Maus über der
+       Kachel ist, er den Tastatur-Fokus hat oder seine Liste offen ist – auf
+       Touch-Geräten ohne Hover immer. -->
   <li
-    class="cb-fading-edge cb-hover shadow-tile relative flex flex-col overflow-hidden rounded-2xl"
+    class="group cb-fading-edge cb-hover shadow-tile relative flex flex-col overflow-hidden rounded-2xl"
   >
     <!-- Platz für die Vorschaukarten. -->
     <div class="preview aspect-9/4" />
@@ -22,15 +24,16 @@
             {{ project.name }}
           </router-link>
         </h3>
-        <CbButton
-          variant="icon"
-          size="small"
-          class="relative z-10"
-          :aria-label="dictionary.home.renameProjectLabel(project.name)"
-          @click="$emit('rename')"
-        >
-          <CbIcon name="edit" />
-        </CbButton>
+        <CbDropdown :items="menuItems" @select="runMenuAction">
+          <CbButton
+            variant="icon"
+            size="small"
+            class="relative z-10 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100"
+            :aria-label="dictionary.home.projectMenuLabel(project.name)"
+          >
+            <CbIcon name="more_horiz" />
+          </CbButton>
+        </CbDropdown>
       </div>
       <p class="cb-small-text-muted">
         {{ dictionary.home.lastEdited(relativeTime(project.modifiedAt)) }}
@@ -40,13 +43,26 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { Project } from '../../api/projects/projectsApi'
 import { relativeTime } from '../../dictionary/relativeTime'
 import CbButton from '../atoms/CbButton.vue'
+import CbDropdown, { type DropdownItem } from '../atoms/CbDropdown.vue'
 import CbIcon from '../atoms/CbIcon.vue'
 
 defineProps<{ project: Project }>()
-defineEmits<{ rename: [] }>()
+const emit = defineEmits<{ rename: []; delete: [] }>()
+
+const menuItems = computed<DropdownItem[]>(() => [
+  { value: 'rename', label: dictionary.home.renameProject, icon: 'edit' },
+  'separator',
+  { value: 'delete', label: dictionary.home.deleteProject, icon: 'delete', danger: true },
+])
+
+function runMenuAction(value: string) {
+  if (value === 'rename') emit('rename')
+  if (value === 'delete') emit('delete')
+}
 </script>
 
 <style scoped>

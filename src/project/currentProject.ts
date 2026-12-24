@@ -47,9 +47,9 @@ export async function openProject(projectId: string) {
   return true
 }
 
-// Ganz zu, damit der Projekt-Rahmen es beim nächsten Mal neu lädt statt ein
-// halb geöffnetes Projekt für offen zu halten.
-function closeProject() {
+/** Schließt das Projekt ganz, damit der Projekt-Rahmen es beim nächsten Mal neu
+ *  lädt statt ein halb geöffnetes Projekt für offen zu halten. */
+export function closeProject() {
   currentProject.value = null
   cardSets.value = null
   projectImages.value = null

@@ -39,6 +39,7 @@
           :key="project.id"
           :project="project"
           @rename="projectToRename = project"
+          @delete="deleteProjectWithUndo(project)"
         />
       </ul>
       <CbNameDialog
@@ -68,6 +69,7 @@ import CbWelcomeBanner from '../components/molecules/CbWelcomeBanner.vue'
 import CbNameDialog from '../components/organisms/CbNameDialog.vue'
 import { useHeader } from '../components/organisms/headerState'
 import { useCurrentUser } from '../composables/useCurrentUser'
+import { deleteProjectWithUndo } from '../project/deleteProject'
 import { createProject, loadProjects } from '../project/projects'
 import { renameProject } from '../project/renameProject'
 import { projectOrder, sortedProjects, type ProjectOrder } from '../project/sortedProjects'

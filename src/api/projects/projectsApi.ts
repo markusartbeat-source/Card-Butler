@@ -40,5 +40,20 @@ function renameProject(projectId: string, name: string, version: number) {
   })
 }
 
+/** Löscht ein Projekt samt Inhalt. Das darf nur, wem es gehört (sonst 403).
+ *  `version` wie bei renameProject. */
+function deleteProject(projectId: string, version: number) {
+  return postOffice.request<void>(`/api/projects/${encodeURIComponent(projectId)}`, {
+    method: 'DELETE',
+    version,
+  })
+}
+
 /** Fach `projects` der Poststelle, Aufruf als `postOffice.projects.…()`. */
-export const projectsApi = { loadProjects, loadProject, createProject, renameProject }
+export const projectsApi = {
+  loadProjects,
+  loadProject,
+  createProject,
+  renameProject,
+  deleteProject,
+}
