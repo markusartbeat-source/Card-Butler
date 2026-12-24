@@ -7,6 +7,7 @@
          as-child darauf. -->
     <CbIcon :name="icon" />
     <span>{{ label }}</span>
+    <span v-if="description" class="cb-small-text-muted">{{ description }}</span>
   </CbInteractive>
 </template>
 
@@ -15,5 +16,5 @@ import CbIcon from './CbIcon.vue'
 import CbInteractive from './CbInteractive.vue'
 import type { IconName } from './icons'
 
-defineProps<{ icon: IconName; label: string }>()
+defineProps<{ icon: IconName; label: string; description?: string }>()
 </script>

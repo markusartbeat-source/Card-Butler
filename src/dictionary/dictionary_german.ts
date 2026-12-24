@@ -50,7 +50,9 @@ export const dictionaryGerman = {
       'Gestalte, bearbeite und exportiere deine Brettspielkarten – kreativ und einfach. Dein neues Lieblingstool für Karten!',
     watchVideoTutorial: 'Video-Tutorial ansehen',
     projectsTitle: 'Deine Projekte',
-    noProjects: 'Noch keine Projekte',
+    // Die Kachel, mit der man ein neues Projekt anlegt.
+    createCards: 'Neue Karten erstellen',
+    startEmpty: 'Leer starten',
     newProject: 'Neues Projekt',
     renameProject: 'Projekt umbenennen',
     // Für den Stift-Button: Mit Namen, damit Screenreader die Buttons unterscheiden.

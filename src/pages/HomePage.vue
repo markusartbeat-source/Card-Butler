@@ -13,7 +13,17 @@
       <h2 id="home-projects-title" class="cb-headline-02">
         {{ dictionary.home.projectsTitle }}
       </h2>
-      <ul v-if="projects.length" class="project-grid grid gap-6">
+      <ul class="project-grid grid gap-6">
+        <!-- So hoch wie ihre Nachbarn. Die Mindesthöhe zählt, wenn sie allein steht. -->
+        <li>
+          <CbAddTile
+            icon="add_2"
+            :label="dictionary.home.createCards"
+            :description="dictionary.home.startEmpty"
+            class="size-full min-h-56 rounded-2xl"
+            @click="isNewProjectDialogOpen = true"
+          />
+        </li>
         <CbProjectTile
           v-for="project in projects"
           :key="project.id"
@@ -21,11 +31,6 @@
           @rename="projectToRename = project"
         />
       </ul>
-      <p v-else class="cb-regular-text-muted">{{ dictionary.home.noProjects }}</p>
-      <CbButton variant="secondary" class="self-start" @click="isNewProjectDialogOpen = true">
-        <CbIcon name="add_2" />
-        {{ dictionary.home.newProject }}
-      </CbButton>
       <CbNameDialog
         v-model:open="isNewProjectDialogOpen"
         :title="dictionary.home.newProject"
@@ -46,8 +51,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { Project } from '../api/projects/projectsApi'
-import CbButton from '../components/atoms/CbButton.vue'
-import CbIcon from '../components/atoms/CbIcon.vue'
+import CbAddTile from '../components/atoms/CbAddTile.vue'
 import CbProjectTile from '../components/molecules/CbProjectTile.vue'
 import CbWelcomeBanner from '../components/molecules/CbWelcomeBanner.vue'
 import CbNameDialog from '../components/organisms/CbNameDialog.vue'
