@@ -20,9 +20,10 @@
   @apply text-3xl font-bold text-foreground tablet:text-display;
 }
 
-/* Begrüßung im Banner der Startseite, wächst mit dem Bildschirm. */
+/* Begrüßung im Banner der Startseite: so groß wie ein Seitentitel, aber fett. */
 @utility cb-welcome-title {
-  @apply text-2xl font-bold text-foreground tablet:text-3xl desktop:text-4xl;
+  @apply cb-headline-01;
+  @apply font-bold;
 }
 
 /* Der Name in der Begrüßung: Goldverlauf in der Schrift. */
@@ -31,9 +32,10 @@
   @apply from-gold-text-start to-gold-text-end bg-linear-to-r bg-clip-text text-transparent;
 }
 
-/* Text unter der Begrüßung. */
+/* Text unter der Begrüßung: normaler Text im Grau des Banners. */
 @utility cb-welcome-text {
-  @apply text-sm text-banner-label tablet:text-base;
+  @apply cb-regular-text;
+  @apply text-banner-label;
 }
 
 /* Titel von Seiten, Panels und Dialogen. */

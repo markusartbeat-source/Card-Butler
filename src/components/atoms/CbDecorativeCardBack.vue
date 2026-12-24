@@ -36,11 +36,11 @@ const colorClasses: Record<DecorativeCardBackColor, string> = {
    Rückseiten gleich aussehen. */
 .decorative-card-back {
   padding: 6%;
-  border-radius: 6% / 4.3%;
+  border-radius: 10% / 7.1%;
 }
 
 .ornamental-frame {
-  border-radius: 4% / 2.9%;
+  border-radius: 7% / 5%;
 }
 
 .emblem {

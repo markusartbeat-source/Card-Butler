@@ -1,23 +1,23 @@
 <template>
-  <!-- Füllt die ganze Breite, die Höhe folgt dem Inhalt. -->
-  <div class="flex flex-col gap-2.5 px-4 py-8 tablet:px-8">
+  <!-- Auf dem Handy volle Breite, ab Tablet 70 % in der Mitte. Die Höhe folgt dem
+       Inhalt. -->
+  <div class="flex flex-col gap-2.5 px-4 py-8 tablet:mx-auto tablet:w-7/10 tablet:px-0">
     <CbWelcomeBanner :name="welcomeName" :description="dictionary.home.description" />
 
     <!-- Gäste dürfen keine Projekte haben, daher nur für angemeldete Personen. -->
     <section
       v-if="isMember && projects"
       aria-labelledby="home-projects-title"
-      class="mt-10 flex flex-col gap-2.5"
+      class="mt-8 flex flex-col gap-5"
     >
       <h2 id="home-projects-title" class="cb-headline-02">
         {{ dictionary.home.projectsTitle }}
       </h2>
-      <ul v-if="projects.length" class="flex flex-col gap-2">
-        <CbProjectListItem
+      <ul v-if="projects.length" class="project-grid grid gap-6">
+        <CbProjectTile
           v-for="project in projects"
           :key="project.id"
-          :project-id="project.id"
-          :name="project.name"
+          :project="project"
           @rename="projectToRename = project"
         />
       </ul>
@@ -48,7 +48,7 @@ import { computed, onMounted, ref } from 'vue'
 import type { Project } from '../api/projects/projectsApi'
 import CbButton from '../components/atoms/CbButton.vue'
 import CbIcon from '../components/atoms/CbIcon.vue'
-import CbProjectListItem from '../components/molecules/CbProjectListItem.vue'
+import CbProjectTile from '../components/molecules/CbProjectTile.vue'
 import CbWelcomeBanner from '../components/molecules/CbWelcomeBanner.vue'
 import CbNameDialog from '../components/organisms/CbNameDialog.vue'
 import { useHeader } from '../components/organisms/headerState'
@@ -71,3 +71,12 @@ onMounted(() => {
   if (isMember.value) loadProjects()
 })
 </script>
+
+<style scoped>
+/* So viele Spalten, wie mit mindestens 18rem nebeneinander passen. Sie
+   teilen sich den Rest der Breite. Auf schmalen Handys ist eine Kachel so breit
+   wie der Platz. */
+.project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+}
+</style>

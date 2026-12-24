@@ -16,7 +16,9 @@
         class="absolute -translate-1/2"
         :class="[
           sparkle.large ? 'size-4' : 'size-2.5',
-          sparkle.gold ? 'fill-accent' : 'fill-foreground light:fill-accent',
+          sparkle.gold
+            ? 'gold-sparkle fill-gold-light light:fill-accent'
+            : 'fill-foreground light:fill-accent',
         ]"
         :style="{ left: sparkle.left, top: sparkle.top }"
       >
@@ -30,16 +32,22 @@
         :class="{ 'hidden laptop:block': card.fromLaptop }"
         :style="{ left: card.left, top: card.top, height: card.height, rotate: card.rotate }"
       >
+        <!-- Bewegungsspur: beginnt in der Kartenmitte und läuft hinter der Karte
+             zur Mitte der Strahlen aus. -->
+        <div
+          class="trail absolute top-1/2 left-1/2 h-3/7 w-9/5 origin-left -translate-y-1/2"
+          :style="{ rotate: `calc(${card.trailDirection} - ${card.rotate})` }"
+        />
         <img
           v-if="card.image"
           :src="card.image"
           alt=""
-          class="border-banner-edge size-full rounded-md border object-cover shadow-xl"
+          class="border-tile-edge relative size-full rounded-md border object-cover shadow-xl"
         />
         <CbDecorativeCardBack
           v-else-if="card.backColor"
           :color="card.backColor"
-          class="shadow-xl"
+          class="relative shadow-xl"
         />
       </div>
     </div>
@@ -63,20 +71,82 @@ type DecorationCard = {
   top: string
   height: string
   rotate: string
+  /** Winkel der Bewegungsspur, 0deg zeigt nach rechts. */
+  trailDirection: string
   /** Erst ab Laptop, auf dem Tablet ist dafür kein Platz. */
   fromLaptop?: boolean
 }
 
 // Hinten zuerst: Spätere Karten liegen über früheren.
 const cards: DecorationCard[] = [
-  { backColor: 'violet', left: '95%', top: '44%', height: '19%', rotate: '40deg' },
-  { backColor: 'petrol', left: '66%', top: '3%', height: '23%', rotate: '-38deg', fromLaptop: true },
-  { backColor: 'wine', left: '37%', top: '8%', height: '28%', rotate: '30deg', fromLaptop: true },
-  { backColor: 'blue', left: '29%', top: '93%', height: '33%', rotate: '24deg', fromLaptop: true },
-  { image: riverCard, left: '61%', top: '96%', height: '32%', rotate: '-12deg' },
-  { image: monkCard, left: '10%', top: '25%', height: '40%', rotate: '-18deg', fromLaptop: true },
-  { image: dragonCard, left: '88%', top: '81%', height: '37%', rotate: '-22deg' },
-  { image: bowlCard, left: '80%', top: '22%', height: '46%', rotate: '14deg' },
+  {
+    backColor: 'violet',
+    left: '95%',
+    top: '44%',
+    height: '19%',
+    rotate: '40deg',
+    trailDirection: '176deg',
+  },
+  {
+    backColor: 'petrol',
+    left: '66%',
+    top: '3%',
+    height: '23%',
+    rotate: '-38deg',
+    trailDirection: '128deg',
+    fromLaptop: true,
+  },
+  {
+    backColor: 'wine',
+    left: '37%',
+    top: '8%',
+    height: '28%',
+    rotate: '30deg',
+    trailDirection: '66deg',
+    fromLaptop: true,
+  },
+  {
+    backColor: 'blue',
+    left: '29%',
+    top: '93%',
+    height: '33%',
+    rotate: '24deg',
+    trailDirection: '-49deg',
+    fromLaptop: true,
+  },
+  {
+    image: riverCard,
+    left: '61%',
+    top: '96%',
+    height: '32%',
+    rotate: '-12deg',
+    trailDirection: '-123deg',
+  },
+  {
+    image: monkCard,
+    left: '10%',
+    top: '25%',
+    height: '40%',
+    rotate: '-18deg',
+    trailDirection: '19deg',
+    fromLaptop: true,
+  },
+  {
+    image: dragonCard,
+    left: '88%',
+    top: '81%',
+    height: '37%',
+    rotate: '-22deg',
+    trailDirection: '-160deg',
+  },
+  {
+    image: bowlCard,
+    left: '80%',
+    top: '22%',
+    height: '46%',
+    rotate: '14deg',
+    trailDirection: '156deg',
+  },
 ]
 
 const sparkles = [
@@ -108,15 +178,28 @@ const sparkles = [
   background-image:
     radial-gradient(
       ellipse 47% 120% at 47% 51%,
-      var(--color-banner-glow-strong),
+      var(--color-banner-glow-strong) 30%,
       transparent
     ),
     repeating-conic-gradient(
       at 47% 51%,
-      var(--color-banner-ray) 0deg 8deg,
-      transparent 10deg 16deg,
-      var(--color-banner-ray) 18deg
+      var(--color-banner-ray) 0deg 10.5deg,
+      transparent 11.5deg 21.5deg,
+      var(--color-banner-ray) 22.5deg
     );
-  mask-image: radial-gradient(ellipse 47% 200% at 47% 51%, black 30%, transparent);
+  mask-image: radial-gradient(ellipse 47% 200% at 47% 51%, black 50%, transparent);
+}
+
+/* Ein Lichtband mit je einer helleren Linie oben und unten. */
+.trail {
+  background:
+    linear-gradient(to right, var(--color-banner-trail-line), transparent) top / 100% 1px no-repeat,
+    linear-gradient(to right, var(--color-banner-trail-line), transparent) bottom / 100% 1px
+      no-repeat,
+    linear-gradient(to right, var(--color-banner-trail), transparent);
+}
+
+.gold-sparkle {
+  filter: drop-shadow(0 0 4px var(--color-gold-light));
 }
 </style>

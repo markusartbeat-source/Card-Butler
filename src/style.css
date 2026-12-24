@@ -12,6 +12,8 @@
   /* Höhe des Headers (64px), als h-header, pt-header, top-header usw. Alles,
      was unter oder neben ihm liegt, rechnet damit. */
   --spacing-header: 4rem;
+  /* Weiter, weicher Schatten unter den Projektkacheln (shadow-tile). */
+  --shadow-tile: 0 12px 32px var(--color-tile-shadow);
 }
 
 :root {
@@ -209,6 +211,21 @@ body {
     scale: 0.5;
     rotate: 3deg;
     @apply shadow-2xl;
+  }
+
+  /* Fläche mit feinem Rand, der oben links hell ist und nach unten rechts
+     ausläuft (Banner, Projektkacheln). Das kann border-color nicht, darum liegt
+     der Rand als Hintergrund unter dem durchsichtigen Rahmen (border-box). Eine
+     andere Fläche als surface kommt über --panel-background. */
+  .cb-fading-edge {
+    border: 1px solid transparent;
+    background:
+      var(
+        --panel-background,
+        linear-gradient(var(--color-surface), var(--color-surface)) padding-box
+      ),
+      linear-gradient(to bottom right, var(--color-tile-edge), var(--color-tile-edge-end) 80%)
+        border-box;
   }
 
   /* Frame that is golden only at its left and right edges and stays dark

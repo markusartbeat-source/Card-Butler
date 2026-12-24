@@ -36,13 +36,24 @@
   /* Begrüßungsbanner: Der Verlauf beginnt mit surface und endet hier. Das Grau
      ist heller als label, damit es auch am Ende des Verlaufs AA erreicht. */
   --color-banner-end: #333354;
-  --color-banner-edge: #ffffff4d;
+  /* Feiner Rand um Banner und Projektkacheln. */
+  --color-tile-edge: #ffffff4d;
   --color-banner-label: #bfbfcf;
   /* Lichtschein und Strahlen der Deko. Der Schein liegt auf dem Handy hinter dem
      Text und muss darum schwach bleiben. */
   --color-banner-glow: #e0c15126;
-  --color-banner-glow-strong: #e0c15159;
-  --color-banner-ray: #e0c15126;
+  --color-banner-glow-strong: #e0c1514d;
+  --color-banner-ray: #e0c15129;
+  /* Blauer Schein hinter dem Text. */
+  --color-banner-blue-glow: #596bd924;
+  /* Der Rand läuft von tile-edge hierhin aus (cb-fading-edge). */
+  --color-tile-edge-end: transparent;
+  --color-tile-shadow: #0000004d;
+  /* Goldener Schein hinter den Vorschaukarten einer Projektkachel. */
+  --color-preview-glow: #e0c15133;
+  /* Bewegungsspuren hinter den Karten: Band und Linien. */
+  --color-banner-trail: #ffedbf38;
+  --color-banner-trail-line: #ffedbf73;
   /* Gezeichnete Deko-Rückseiten (CbDecorativeCardBack), in allen Modi gleich. */
   --color-decorative-card-blue-start: #3c4061;
   --color-decorative-card-blue-end: #202036;
@@ -120,7 +131,10 @@
   --color-gold-text-start: #9a7018;
   --color-gold-text-end: #8a6414;
   --color-banner-end: #e6e6f5;
-  --color-banner-edge: #2c2f451a;
+  --color-tile-edge: #2c2f451a;
+  --color-tile-shadow: #2c2f4526;
+  --color-banner-trail: #cfa23f38;
+  --color-banner-trail-line: #cfa23f73;
   --color-banner-label: #5f6175;
   --color-highlight: #2c2f45;
   /* Nur leicht abdunkeln: highlight mit 6 %. */
@@ -157,7 +171,12 @@
   --color-accent: #e0c151;
   --color-gold-text-end: #e0c151;
   --color-banner-end: #262626;
-  --color-banner-edge: #ffffff;
+  --color-tile-edge: #ffffff;
+  --color-tile-edge-end: #ffffff;
+  --color-preview-glow: transparent;
+  --color-banner-blue-glow: transparent;
+  --color-banner-trail: transparent;
+  --color-banner-trail-line: transparent;
   --color-banner-label: #c8c8cc;
   --color-banner-glow: transparent;
   --color-banner-glow-strong: transparent;
@@ -184,7 +203,12 @@
   --color-gold-text-start: #5c4008;
   --color-gold-text-end: #5c4008;
   --color-banner-end: #f0f0f0;
-  --color-banner-edge: #000000;
+  --color-tile-edge: #000000;
+  --color-tile-edge-end: #000000;
+  --color-preview-glow: transparent;
+  --color-banner-blue-glow: transparent;
+  --color-banner-trail: transparent;
+  --color-banner-trail-line: transparent;
   --color-banner-label: #3d3d45;
   --color-banner-glow: transparent;
   --color-banner-glow-strong: transparent;

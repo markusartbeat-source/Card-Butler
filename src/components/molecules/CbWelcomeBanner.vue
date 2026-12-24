@@ -1,7 +1,7 @@
 <template>
   <!-- Die Höhe folgt dem Text. Ab Tablet steht die Deko rechts neben dem Text. -->
   <div
-    class="from-surface to-banner-end border-banner-edge relative overflow-hidden rounded-3xl border bg-linear-to-r p-6 tablet:px-10 tablet:py-8"
+    class="welcome-banner cb-fading-edge relative overflow-hidden rounded-3xl p-6 tablet:px-10 tablet:py-8"
   >
     <CbWelcomeDecoration />
     <!-- relative hält den Text über der Deko. -->
@@ -27,3 +27,17 @@ import CbWelcomeDecoration from './CbWelcomeDecoration.vue'
 // Ohne Namen (Gäste, nicht angemeldet) steht dort nur „Willkommen!“.
 defineProps<{ name: string | null; description: string }>()
 </script>
+
+<style scoped>
+/* Blauer Schein hinter dem Text, darunter die Fläche. */
+.welcome-banner {
+  --panel-background:
+    radial-gradient(
+        ellipse 32% 95% at 16% 13%,
+        var(--color-banner-blue-glow) 35%,
+        transparent
+      )
+      padding-box,
+    linear-gradient(to right, var(--color-surface), var(--color-banner-end)) padding-box;
+}
+</style>
