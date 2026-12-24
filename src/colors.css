@@ -38,6 +38,20 @@
   --color-banner-end: #333354;
   --color-banner-edge: #ffffff4d;
   --color-banner-label: #bfbfcf;
+  /* Lichtschein und Strahlen der Deko. Der Schein liegt auf dem Handy hinter dem
+     Text und muss darum schwach bleiben. */
+  --color-banner-glow: #e0c15126;
+  --color-banner-glow-strong: #e0c15159;
+  --color-banner-ray: #e0c15126;
+  /* Gezeichnete Deko-Rückseiten (CbDecorativeCardBack), in allen Modi gleich. */
+  --color-decorative-card-blue-start: #3c4061;
+  --color-decorative-card-blue-end: #202036;
+  --color-decorative-card-wine-start: #5c243d;
+  --color-decorative-card-wine-end: #2b0f1f;
+  --color-decorative-card-petrol-start: #1c5257;
+  --color-decorative-card-petrol-end: #0d262b;
+  --color-decorative-card-violet-start: #45306b;
+  --color-decorative-card-violet-end: #211738;
   /* Text und Icons auf Flächen, die in jedem Modus hell sind: Gold, die Karte,
      die Landkarte. */
   --color-on-light: #2c2f45;
@@ -145,6 +159,9 @@
   --color-banner-end: #262626;
   --color-banner-edge: #ffffff;
   --color-banner-label: #c8c8cc;
+  --color-banner-glow: transparent;
+  --color-banner-glow-strong: transparent;
+  --color-banner-ray: transparent;
   --color-on-light: #000000;
   --color-scrollbar: #c8c8cc;
   /* Dunkler als Schwarz geht nicht, der weiße Rand hebt den Dialog ab. */
@@ -169,6 +186,9 @@
   --color-banner-end: #f0f0f0;
   --color-banner-edge: #000000;
   --color-banner-label: #3d3d45;
+  --color-banner-glow: transparent;
+  --color-banner-glow-strong: transparent;
+  --color-banner-ray: transparent;
   --color-on-light: #000000;
   --color-danger-text: #991b1b;
   --color-highlight: #000000;
