@@ -51,6 +51,8 @@
   --color-tile-shadow: #0000004d;
   /* Goldener Schein hinter den Vorschaukarten einer Projektkachel. */
   --color-preview-glow: #e0c15133;
+  /* Goldener Schein direkt um die vordere Vorschaukarte. */
+  --color-preview-card-glow: #e0c15166;
   /* Bewegungsspuren hinter den Karten: Band und Linien. */
   --color-banner-trail: #ffedbf38;
   --color-banner-trail-line: #ffedbf73;
@@ -174,6 +176,7 @@
   --color-tile-edge: #ffffff;
   --color-tile-edge-end: #ffffff;
   --color-preview-glow: transparent;
+  --color-preview-card-glow: transparent;
   --color-banner-blue-glow: transparent;
   --color-banner-trail: transparent;
   --color-banner-trail-line: transparent;
@@ -206,6 +209,7 @@
   --color-tile-edge: #000000;
   --color-tile-edge-end: #000000;
   --color-preview-glow: transparent;
+  --color-preview-card-glow: transparent;
   --color-banner-blue-glow: transparent;
   --color-banner-trail: transparent;
   --color-banner-trail-line: transparent;

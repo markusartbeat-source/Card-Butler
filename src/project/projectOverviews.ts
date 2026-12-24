@@ -1,6 +1,8 @@
 import { shallowReactive } from 'vue'
 import { postOffice } from '../api/postOffice/postOffice'
+import { olderFirst } from '../api/postOffice/resource'
 import type { Project } from '../api/projects/projectsApi'
+import { cardSetFromFullCardSet, type CardSet } from '../cardSets/cardSets'
 
 // Was eine Projektkachel über den Inhalt ihres Projekts zeigt.
 export type ProjectOverview = {
@@ -8,6 +10,8 @@ export type ProjectOverview = {
   revision: number
   cardSetCount: number
   cardCount: number
+  /** Das erste Set mit Karten, darin nur seine ersten drei. null ohne Karten. */
+  previewCardSet: CardSet | null
 }
 
 /** Die geladenen Übersichten je Projekt-ID. Fehlt eine, ist sie noch nicht da,
@@ -28,15 +32,23 @@ export async function loadProjectOverview({ id, revision }: Project) {
   loadingKeys.add(loadingKey)
   try {
     const cardSets = await inTurn(() => postOffice.cardSets.loadCardSets(id, { silent: true }))
+    // Dieselbe Reihenfolge wie auf der Projektseite.
     const fullCardSets = await Promise.all(
-      cardSets.map((cardSet) =>
+      cardSets.sort(olderFirst).map((cardSet) =>
         inTurn(() => postOffice.cardSets.loadFullCardSet(cardSet.id, { silent: true })),
       ),
     )
     // Inzwischen kann schon ein neuerer Stand da sein.
     if ((projectOverviews[id]?.revision ?? -1) > revision) return
+    const firstFilledCardSet = fullCardSets.find(({ cards }) => cards.length > 0)
     projectOverviews[id] = {
       revision,
+      previewCardSet: firstFilledCardSet
+        ? cardSetFromFullCardSet({
+            ...firstFilledCardSet,
+            cards: firstFilledCardSet.cards.slice(0, 3),
+          })
+        : null,
       cardSetCount: cardSets.length,
       cardCount: fullCardSets.reduce((count, { cards }) => count + cards.length, 0),
     }

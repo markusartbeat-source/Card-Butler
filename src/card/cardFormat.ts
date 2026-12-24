@@ -36,10 +36,10 @@ export const editorZoom = 1.6
 export const exportZoom = 0.6
 
 // Gibt Größe und Ecken der Karten eines Sets an CSS weiter, in mm wie gespeichert.
-export function cardFormatStyle({ id, data }: CardSet) {
+export function cardFormatStyle({ data }: CardSet) {
   return {
     '--card-width-mm': `${data.width}mm`,
     '--card-height-mm': `${data.height}mm`,
-    '--card-corner-radius-mm': cornerRadiiStyle(cardCornerRadiiOf(id)),
+    '--card-corner-radius-mm': cornerRadiiStyle(data.cornerRadii),
   }
 }

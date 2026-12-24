@@ -8,8 +8,13 @@
     ref="tile"
     class="group cb-fading-edge cb-hover shadow-tile relative flex flex-col overflow-hidden rounded-2xl"
   >
-    <!-- Platz für die Vorschaukarten. -->
-    <div class="preview aspect-9/4" />
+    <!-- Leer, solange die Karten laden. Danach mindestens eine Rückseite, auch wenn
+         das Laden nicht geklappt hat. -->
+    <div class="preview relative aspect-9/4 overflow-hidden">
+      <div v-if="overview !== undefined" class="animate-cb-rise absolute inset-0">
+        <CbCardFan :card-set="overview?.previewCardSet ?? null" />
+      </div>
+    </div>
     <div
       class="via-gold-light/70 light:via-accent/70 h-px bg-linear-to-r from-transparent to-transparent"
     />
@@ -69,6 +74,7 @@ import CbButton from '../atoms/CbButton.vue'
 import CbDropdown, { type DropdownItem } from '../atoms/CbDropdown.vue'
 import CbIcon from '../atoms/CbIcon.vue'
 import CbInfoChip from '../atoms/CbInfoChip.vue'
+import CbCardFan from './CbCardFan.vue'
 
 const props = defineProps<{
   project: Project
