@@ -9,6 +9,9 @@
 /* Comfortaa is the app's font, so every element uses it by default. */
 @theme {
   --font-sans: 'Comfortaa', sans-serif;
+  /* Höhe des Headers (64px), als h-header, pt-header, top-header usw. Alles,
+     was unter oder neben ihm liegt, rechnet damit. */
+  --spacing-header: 4rem;
 }
 
 :root {

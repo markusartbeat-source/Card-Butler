@@ -1,17 +1,11 @@
 <template>
-  <!-- Textblock links, ab Tablet Abstände wie im Figma (105px links, 88px unter
-       der Linie). Auf dem Handy schmaler Rand, damit der Text Platz hat. -->
-  <div class="mx-4 mt-8 flex w-fit flex-col gap-2.5 tablet:mt-22 tablet:ml-26">
+  <!-- Füllt die ganze Breite, die Höhe folgt dem Inhalt. -->
+  <div class="flex flex-col gap-2.5 px-4 py-8 tablet:px-8">
     <h1 class="cb-display-text flex flex-col">
       <span>{{ dictionary.home.titleCards }}</span>
       <span class="cb-display-text-gold">{{ dictionary.home.titleStories }}</span>
     </h1>
-    <p class="cb-headline-02 tablet:w-100">{{ dictionary.home.description }}</p>
-    <!-- Vorerst ohne Funktion. -->
-    <CbButton class="self-start">
-      <CbIcon name="live_tv" />
-      {{ dictionary.home.watchVideoTutorial }}
-    </CbButton>
+    <p class="cb-headline-02">{{ dictionary.home.description }}</p>
 
     <!-- Gäste dürfen keine Projekte haben, daher nur für angemeldete Personen. -->
     <section

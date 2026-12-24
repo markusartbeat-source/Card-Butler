@@ -35,7 +35,7 @@
             v-for="cardSet in shownCardSets"
             :id="cardSetElementId(cardSet.id)"
             :key="cardSet.id"
-            class="cb-card-set-section py-32 tablet:px-16"
+            class="cb-card-set-section py-16 tablet:px-16"
             :style="{ ...cardFormatStyle(cardSet), '--grid-zoom': gridZoom }"
           >
             <!-- Der Block ist so breit wie die Karten, die nebeneinander passen,
@@ -406,12 +406,12 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* Ein Abschnitt ist mindestens so hoch wie der Platz unter dem 100px hohen
-   Header (siehe CbHeader), so steht ein nach oben gescrolltes Set allein auf dem
+/* Ein Abschnitt ist mindestens so hoch wie der Platz unter dem Header
+   (--spacing-header), so steht ein nach oben gescrolltes Set allein auf dem
    Bildschirm. Prozent geht nicht: Nichts über dem Abschnitt hat eine feste
    Höhe, die Seite hat nur eine Mindesthöhe. */
 .cb-card-set-section {
-  min-height: calc(100vh - 100px);
+  min-height: calc(100vh - var(--spacing-header));
 }
 
 /* Höchstens so breit wie die Karten, die nebeneinander passen: Platz plus ein

@@ -56,10 +56,10 @@ watch(visibleCardSetId, flashCardSetsPanel)
 </script>
 
 <style scoped>
-/* Klebt unter dem 100px hohen Header und füllt den Platz darunter. Dafür reicht
-   top-0: Sticky zählt ab dem oberen Innenabstand der Seite (pt-25, App.vue). */
+/* Klebt unter dem Header und füllt den Platz darunter. Dafür reicht top-0:
+   Sticky zählt ab dem oberen Innenabstand der Seite (pt-header, App.vue). */
 .cb-card-sets-panel {
-  height: calc(100vh - 100px);
+  height: calc(100vh - var(--spacing-header));
 }
 
 .slide-enter-active,

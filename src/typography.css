@@ -30,6 +30,11 @@
   @apply text-xl text-foreground;
 }
 
+/* Schriftzug „Card Butler“ neben dem Logo. */
+@utility cb-logo-text {
+  @apply text-base text-foreground;
+}
+
 /* Überschrift einer Gruppe, Reiter. */
 @utility cb-headline-02 {
   @apply text-base font-bold text-foreground;

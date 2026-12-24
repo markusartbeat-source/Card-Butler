@@ -5,7 +5,7 @@
   <Transition name="drop-bar">
     <div
       v-if="draggedKind"
-      class="pointer-events-none fixed inset-x-0 top-0 z-60 flex h-25 items-center justify-center"
+      class="pointer-events-none fixed inset-x-0 top-0 z-60 flex h-header items-center justify-center"
     >
       <CbToolbar
         ref="toolbar"

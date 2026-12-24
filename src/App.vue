@@ -2,9 +2,6 @@
   <!-- The window itself never scrolls: the page ends at the bottom edge of the
        screen, only the page area scrolls on its own. -->
   <div class="bg-background relative flex h-screen overflow-hidden">
-    <!-- Bühne der Home-Seite: Ebenen hinter und vor Header und Seite. -->
-    <CbHomeScene />
-
     <!-- Der Header liegt über der Seite, die verschwommen dahinter weiterläuft.
          Ein Seitenwechsel bewegt nur die Seite. Jede Seite sagt, was der Header
          zeigt. -->
@@ -24,14 +21,14 @@
            Each page scrolls in its own wrapper (the page area), not in main:
            so a new page always starts at the top while the old one keeps its
            scroll position as it fades out. -->
-      <!-- Die Seite beginnt unter dem 100px hohen Header (pt-25). scroll-pt-25
+      <!-- Die Seite beginnt unter dem Header (pt-header). scroll-pt-header
            hält Tastaturfokus und Sprungziele unter ihm, statt dahinter. -->
       <main class="relative grid flex-1 grid-cols-1 grid-rows-1 overflow-hidden">
         <router-view v-slot="{ Component, route }">
           <Transition name="page">
             <div
               :key="route.path"
-              class="cb-page-area col-start-1 row-start-1 h-full scroll-pt-25 overflow-y-auto pt-25"
+              class="cb-page-area col-start-1 row-start-1 h-full scroll-pt-header overflow-y-auto pt-header"
             >
               <component :is="Component" />
             </div>
@@ -53,7 +50,6 @@ import CbHeader from './components/organisms/CbHeader.vue'
 import CbHeaderDialog from './components/organisms/CbHeaderDialog.vue'
 import { headerSettings } from './components/organisms/headerState'
 import CbToaster from './components/atoms/CbToaster.vue'
-import CbHomeScene from './home/CbHomeScene.vue'
 import CbDropBar from './dragAndDrop/CbDropBar.vue'
 </script>
 
@@ -67,7 +63,7 @@ import CbDropBar from './dragAndDrop/CbDropBar.vue'
 /* Die Scrollleiste beginnt erst unter dem Header, sonst läge ihr Anfang
    verdeckt dahinter (Firefox kennt das nicht). */
 .cb-page-area::-webkit-scrollbar-track {
-  margin-top: 100px;
+  margin-top: var(--spacing-header);
 }
 
 .page-enter-active,
