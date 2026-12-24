@@ -15,14 +15,25 @@
   --text-display--line-height: 1.25;
 }
 
-/* Große Überschrift, z.B. auf der Startseite. Auf dem Handy kleiner. */
+/* Große Überschrift, z.B. Preise. Auf dem Handy kleiner. */
 @utility cb-display-text {
   @apply text-3xl font-bold text-foreground tablet:text-display;
 }
 
-@utility cb-display-text-gold {
-  @apply cb-display-text;
-  @apply text-accent;
+/* Begrüßung im Banner der Startseite, wächst mit dem Bildschirm. */
+@utility cb-welcome-title {
+  @apply text-2xl font-bold text-foreground tablet:text-3xl desktop:text-4xl;
+}
+
+/* Der Name in der Begrüßung: Goldverlauf in der Schrift. */
+@utility cb-welcome-title-gold {
+  @apply cb-welcome-title;
+  @apply from-gold-text-start to-gold-text-end bg-linear-to-r bg-clip-text text-transparent;
+}
+
+/* Text unter der Begrüßung. */
+@utility cb-welcome-text {
+  @apply text-sm text-banner-label tablet:text-base;
 }
 
 /* Titel von Seiten, Panels und Dialogen. */

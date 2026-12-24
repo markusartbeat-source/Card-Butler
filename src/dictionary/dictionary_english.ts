@@ -32,10 +32,11 @@ export const dictionaryEnglish: typeof dictionaryGerman = {
     backToHome: 'Back to home',
   },
   home: {
-    titleCards: 'Your cards.',
-    titleStories: 'Your stories.',
+    welcome: 'Welcome!',
+    welcomeBack: 'Welcome back,',
+    welcomeName: (name: string) => `${name}!`,
     description:
-      'Design, edit and export your board game cards - creative, simple. Your new favourite tool!',
+      'Design, edit and export your board game cards – creative and simple. Your new favourite tool for cards!',
     watchVideoTutorial: 'Watch the video tutorial',
     projectsTitle: 'Your projects',
     noProjects: 'No projects yet',

@@ -30,6 +30,14 @@
   /* Gold auf dem Hintergrund: Text, Rahmen und Markierungen. Goldene Flächen
      (Knöpfe) nehmen gold-*, die bleiben in allen Modi gleich. */
   --color-accent: #cfa23f;
+  /* Goldverlauf in großer Schrift, z.B. der Name im Begrüßungsbanner. */
+  --color-gold-text-start: #e0c151;
+  --color-gold-text-end: #cfa23f;
+  /* Begrüßungsbanner: Der Verlauf beginnt mit surface und endet hier. Das Grau
+     ist heller als label, damit es auch am Ende des Verlaufs AA erreicht. */
+  --color-banner-end: #333354;
+  --color-banner-edge: #ffffff4d;
+  --color-banner-label: #bfbfcf;
   /* Text und Icons auf Flächen, die in jedem Modus hell sind: Gold, die Karte,
      die Landkarte. */
   --color-on-light: #2c2f45;
@@ -95,6 +103,11 @@
   --color-foreground: #2c2f45;
   --color-label: #5f6175;
   --color-accent: #8a6414;
+  --color-gold-text-start: #9a7018;
+  --color-gold-text-end: #8a6414;
+  --color-banner-end: #e6e6f5;
+  --color-banner-edge: #2c2f451a;
+  --color-banner-label: #5f6175;
   --color-highlight: #2c2f45;
   /* Nur leicht abdunkeln: highlight mit 6 %. */
   --color-hover: #2c2f450f;
@@ -128,6 +141,10 @@
   --color-surface-edge: #ffffff;
   --color-label: #c8c8cc;
   --color-accent: #e0c151;
+  --color-gold-text-end: #e0c151;
+  --color-banner-end: #262626;
+  --color-banner-edge: #ffffff;
+  --color-banner-label: #c8c8cc;
   --color-on-light: #000000;
   --color-scrollbar: #c8c8cc;
   /* Dunkler als Schwarz geht nicht, der weiße Rand hebt den Dialog ab. */
@@ -147,6 +164,11 @@
   --color-foreground: #000000;
   --color-label: #3d3d45;
   --color-accent: #5c4008;
+  --color-gold-text-start: #5c4008;
+  --color-gold-text-end: #5c4008;
+  --color-banner-end: #f0f0f0;
+  --color-banner-edge: #000000;
+  --color-banner-label: #3d3d45;
   --color-on-light: #000000;
   --color-danger-text: #991b1b;
   --color-highlight: #000000;

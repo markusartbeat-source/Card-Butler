@@ -41,10 +41,13 @@ export const dictionaryGerman = {
   },
   // The search over all cards, started in the header pill.
   home: {
-    titleCards: 'Deine Karten.',
-    titleStories: 'Deine Geschichten.',
+    // Begrüßung ohne Namen, z.B. für Gäste.
+    welcome: 'Willkommen!',
+    // Mit Namen in zwei Zeilen: „Willkommen zurück,“ und darunter „Name!“.
+    welcomeBack: 'Willkommen zurück,',
+    welcomeName: (name: string) => `${name}!`,
     description:
-      'Gestalte, bearbeite und exportiere deine Brettspielkarten - kreativ, einfach. Dein neues Lieblingstool!',
+      'Gestalte, bearbeite und exportiere deine Brettspielkarten – kreativ und einfach. Dein neues Lieblingstool für Karten!',
     watchVideoTutorial: 'Video-Tutorial ansehen',
     projectsTitle: 'Deine Projekte',
     noProjects: 'Noch keine Projekte',

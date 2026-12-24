@@ -1,11 +1,7 @@
 <template>
   <!-- Füllt die ganze Breite, die Höhe folgt dem Inhalt. -->
   <div class="flex flex-col gap-2.5 px-4 py-8 tablet:px-8">
-    <h1 class="cb-display-text flex flex-col">
-      <span>{{ dictionary.home.titleCards }}</span>
-      <span class="cb-display-text-gold">{{ dictionary.home.titleStories }}</span>
-    </h1>
-    <p class="cb-headline-02">{{ dictionary.home.description }}</p>
+    <CbWelcomeBanner :name="welcomeName" :description="dictionary.home.description" />
 
     <!-- Gäste dürfen keine Projekte haben, daher nur für angemeldete Personen. -->
     <section
@@ -53,6 +49,7 @@ import type { Project } from '../api/projects/projectsApi'
 import CbButton from '../components/atoms/CbButton.vue'
 import CbIcon from '../components/atoms/CbIcon.vue'
 import CbProjectListItem from '../components/molecules/CbProjectListItem.vue'
+import CbWelcomeBanner from '../components/molecules/CbWelcomeBanner.vue'
 import CbNameDialog from '../components/organisms/CbNameDialog.vue'
 import { useHeader } from '../components/organisms/headerState'
 import { useCurrentUser } from '../composables/useCurrentUser'
@@ -63,6 +60,9 @@ useHeader(() => ({ logo: true, menus: false, searchbar: false, goldLine: true })
 
 const { currentUser } = useCurrentUser()
 const isMember = computed(() => currentUser.value?.guest === false)
+const welcomeName = computed(() =>
+  isMember.value ? currentUser.value!.firstName || currentUser.value!.name : null,
+)
 const isNewProjectDialogOpen = ref(false)
 // Das Projekt im Umbenennen-Dialog – null, solange der Dialog zu ist.
 const projectToRename = ref<Project | null>(null)

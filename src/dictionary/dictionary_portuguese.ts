@@ -32,10 +32,11 @@ export const dictionaryPortuguese: typeof dictionaryGerman = {
     backToHome: 'Voltar ao início',
   },
   home: {
-    titleCards: 'Suas cartas.',
-    titleStories: 'Suas histórias.',
+    welcome: 'Boas-vindas!',
+    welcomeBack: 'Olá de novo,',
+    welcomeName: (name: string) => `${name}!`,
     description:
-      'Crie, edite e exporte suas cartas de jogos de tabuleiro - criativo, simples. Sua nova ferramenta favorita!',
+      'Crie, edite e exporte suas cartas de jogos de tabuleiro – criativo e simples. Sua nova ferramenta favorita para cartas!',
     watchVideoTutorial: 'Ver o tutorial em vídeo',
     projectsTitle: 'Seus projetos',
     noProjects: 'Ainda não há projetos',
