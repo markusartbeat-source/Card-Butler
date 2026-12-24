@@ -6,13 +6,23 @@
 
     <!-- Gäste dürfen keine Projekte haben, daher nur für angemeldete Personen. -->
     <section
-      v-if="isMember && projects"
+      v-if="isMember && sortedProjects"
       aria-labelledby="home-projects-title"
       class="mt-8 flex flex-col gap-5"
     >
-      <h2 id="home-projects-title" class="cb-headline-02">
-        {{ dictionary.home.projectsTitle }}
-      </h2>
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <h2 id="home-projects-title" class="cb-headline-02">
+          {{ dictionary.home.projectsTitle }}
+        </h2>
+        <CbSelect
+          variant="pill"
+          hide-label
+          :label="dictionary.home.sortProjects"
+          :items="projectOrders"
+          :model-value="projectOrder"
+          @update:model-value="projectOrder = $event as ProjectOrder"
+        />
+      </div>
       <ul class="project-grid grid gap-6">
         <!-- So hoch wie ihre Nachbarn. Die Mindesthöhe zählt, wenn sie allein steht. -->
         <li>
@@ -25,7 +35,7 @@
           />
         </li>
         <CbProjectTile
-          v-for="project in projects"
+          v-for="project in sortedProjects"
           :key="project.id"
           :project="project"
           @rename="projectToRename = project"
@@ -52,13 +62,15 @@
 import { computed, onMounted, ref } from 'vue'
 import type { Project } from '../api/projects/projectsApi'
 import CbAddTile from '../components/atoms/CbAddTile.vue'
+import CbSelect from '../components/atoms/CbSelect.vue'
 import CbProjectTile from '../components/molecules/CbProjectTile.vue'
 import CbWelcomeBanner from '../components/molecules/CbWelcomeBanner.vue'
 import CbNameDialog from '../components/organisms/CbNameDialog.vue'
 import { useHeader } from '../components/organisms/headerState'
 import { useCurrentUser } from '../composables/useCurrentUser'
-import { createProject, loadProjects, projects } from '../project/projects'
+import { createProject, loadProjects } from '../project/projects'
 import { renameProject } from '../project/renameProject'
+import { projectOrder, sortedProjects, type ProjectOrder } from '../project/sortedProjects'
 
 useHeader(() => ({ logo: true, menus: false, searchbar: false, goldLine: true }))
 
@@ -67,6 +79,11 @@ const isMember = computed(() => currentUser.value?.guest === false)
 const welcomeName = computed(() =>
   isMember.value ? currentUser.value!.firstName || currentUser.value!.name : null,
 )
+const projectOrders = computed<{ value: ProjectOrder; label: string }[]>(() => [
+  { value: 'lastEdited', label: dictionary.home.orderLastEdited },
+  { value: 'name', label: dictionary.home.orderName },
+  { value: 'created', label: dictionary.home.orderCreated },
+])
 const isNewProjectDialogOpen = ref(false)
 // Das Projekt im Umbenennen-Dialog – null, solange der Dialog zu ist.
 const projectToRename = ref<Project | null>(null)

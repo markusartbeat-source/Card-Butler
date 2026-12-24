@@ -151,7 +151,8 @@ const props = withDefaults(
     items: Item[]
     modelValue?: string
     // 'field' looks like the dark input boxes in the card settings panel.
-    variant?: 'default' | 'field' | 'pictures'
+    // 'pill' ist rund, z.B. für eine Sortierung neben einer Überschrift.
+    variant?: 'default' | 'pill' | 'field' | 'pictures'
     label?: string
     /** Das Wort ist nur für Screenreader da, sichtbar steht allein der Wert. */
     hideLabel?: boolean
@@ -179,6 +180,7 @@ const emit = defineEmits<{
 
 const triggerClasses = {
   default: 'w-52 gap-2 rounded-lg px-2 py-1.5',
+  pill: 'w-52 gap-1.5 rounded-full py-1 pr-3 pl-4',
   field: 'min-h-8 w-full gap-1.5 rounded-md px-1.5 py-1',
   pictures: 'h-16 w-full gap-1.5 rounded-md p-1.5',
 }
